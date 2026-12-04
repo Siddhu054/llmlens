@@ -1,0 +1,42 @@
+{
+ "real": [
+  {
+   "case": "no-op (same prompt)",
+   "expected": "pass",
+   "verdict": "pass",
+   "worst": "token_f1 +0.000 [+0.000, +0.000]"
+  },
+  {
+   "case": "prompt v3-degraded",
+   "expected": "fail",
+   "verdict": "fail",
+   "worst": "token_f1 -0.183 [-0.306, -0.065]"
+  },
+  {
+   "case": "broken retrieval",
+   "expected": "fail",
+   "verdict": "fail",
+   "worst": "retrieval_hit -0.983 [-1.000, -0.950]"
+  }
+ ],
+ "resampled": [
+  {
+   "case": "noise: 5% of answers randomly re-scored",
+   "n": 60,
+   "runs": 200,
+   "fail_rate": 0.0
+  },
+  {
+   "case": "prompt v3-degraded",
+   "n": 60,
+   "runs": 200,
+   "fail_rate": 0.745
+  },
+  {
+   "case": "broken retrieval",
+   "n": 60,
+   "runs": 200,
+   "fail_rate": 1.0
+  }
+ ]
+}

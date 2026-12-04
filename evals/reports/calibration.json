@@ -1,0 +1,45 @@
+{
+ "judge": "local/SmolLM2-360M-Instruct-q4",
+ "label_source": "constructed (SQuAD gold), not human",
+ "agreement": {
+  "n": 30,
+  "unparseable": 27,
+  "accuracy": 0.6333333333333333,
+  "kappa": 0.28571428571428564,
+  "spearman": 0.3020792700095994,
+  "confusion": {
+   "label0_judge0": 9,
+   "label0_judge1": 8,
+   "label1_judge0": 3,
+   "label1_judge1": 10
+  },
+  "trusted": false,
+  "kappa_min": 0.6
+ },
+ "verbosity_bias_all": {
+  "n": 1,
+  "mean_change": 0.0,
+  "flip_up_rate": 0.0,
+  "flip_down_rate": 0.0
+ },
+ "verbosity_bias_wrong_answers": {
+  "n": 1,
+  "mean_change": 0.0,
+  "flip_up_rate": 0.0,
+  "flip_down_rate": 0.0
+ },
+ "pairwise": {
+  "n": 0,
+  "inconsistent_rate": 0.0,
+  "first_bias_rate": 0.0,
+  "second_bias_rate": 0.0,
+  "correct_winner_rate": 0.0
+ },
+ "self_preference": {
+  "n_same": 16.0,
+  "n_other": 13.0,
+  "gap": 0.33370726495726494
+ },
+ "human_agreement": "not available: grade human_labels.todo.jsonl and save it as human_labels.jsonl",
+ "trusted_for_gating": false
+}

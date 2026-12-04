@@ -84,7 +84,8 @@ class Bench:
         """Provider/model comparison on the same test examples."""
         from llmlens.gateway.pricing import PriceBook
 
-        pb, out = PriceBook(), {}
+        pb = PriceBook()
+        out: dict[str, Any] = {}
         for m in (self.strong, self.cheap, *self.extra):
             out[m] = {}
             for app in wl.PRIMARY if m not in self.extra else ["docsqa"]:
@@ -174,7 +175,8 @@ class Bench:
         from llmlens.gateway.pricing import PriceBook
         from llmlens.gateway.router.cascade import CascadeRouter
 
-        rows, pb, out = await self.pair_scores("val"), PriceBook(), []
+        rows, pb = await self.pair_scores("val"), PriceBook()
+        out: list[dict[str, Any]] = []
         for thr in (None, -1.0, -0.5, -0.35, -0.25, -0.15, -0.1, -0.05):
             cr = CascadeRouter(self.strong, self.cheap, {**load_yaml("routing.yaml")["cascade"], "min_avg_logprob": thr})
             q: dict[str, list[float]] = {}

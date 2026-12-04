@@ -28,7 +28,10 @@ def plot(points: list[dict[str, Any]], path: str, title: str, curve: list[dict[s
         on = p["name"] in front
         yerr = [[p["quality"] - p["lo"]], [p["hi"] - p["quality"]]] if "lo" in p else None
         ax.errorbar(p["cost"], p["quality"], yerr=yerr, fmt="o", ms=8, color="#2a78d6" if on else "#898781", capsize=3, lw=1)
-        ax.annotate(p["name"], (p["cost"], p["quality"]), textcoords="offset points", xytext=(8, 5), fontsize=8)
+        same = [q["name"] for q in points if (q["cost"], q["quality"]) == (p["cost"], p["quality"])]
+        if same[0] != p["name"]:
+            continue  # coincident points share one label
+        ax.annotate(" = ".join(same), (p["cost"], p["quality"]), textcoords="offset points", xytext=(8, 5), fontsize=8)
     ax.set_xlabel("Cost per 1000 requests (USD at configured shadow prices)")
     ax.set_ylabel("Quality (95% CI)")
     ax.set_title(title, loc="left", fontsize=11)

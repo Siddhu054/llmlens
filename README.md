@@ -27,7 +27,7 @@ More: [architecture](docs/ARCHITECTURE.md) · [evaluation](docs/EVALUATION.md) �
 ## Results
 
 <!-- table:meta -->
-Run 2026-12-04 04:30:00. Strong `local/Qwen2.5-0.5B-Instruct-q4`, cheap `local/SmolLM2-135M-Instruct-int8`. Requests: {'W1': 100, 'W2': 33, 'W3': 10}. τ = 0.5, θ = 0.99, cascade log-probability threshold = -0.15. Pareto frontier (pooled): C1_cheap, C5_learned+cache, C6_full.
+Run 2026-12-04 09:12:00. Strong `local/Qwen2.5-0.5B-Instruct-q4`, cheap `local/SmolLM2-135M-Instruct-int8`. Requests: {'W1': 100, 'W2': 33, 'W3': 10}. τ = 0.5, θ = 0.99, cascade log-probability threshold = -0.15. Pareto frontier (pooled): C1_cheap, C5_learned+cache, C6_full.
 <!-- /table -->
 
 Pooled over the three workloads. Quality is the mean of deterministic metrics (token F1, field F1, ROUGE-L), dominated by DocsQA because it has the most requests; per-workload tables are in [EVALUATION.md](docs/EVALUATION.md).
@@ -35,13 +35,13 @@ Pooled over the three workloads. Quality is the mean of deterministic metrics (t
 <!-- table:main -->
 | Config | Quality [95% CI] | Δ vs strong (paired) [95% CI] | Cost saved vs strong | p50 | p95 | Cache hits | False hits / semantic hits | Escalated | Cheap share of calls |
 |---|---|---|---|---|---|---|---|---|---|
-| C0_strong | 0.478 [0.410, 0.547] | – | – | 15.08 s | 27.20 s | – | – | – | 0.0% |
+| C0_strong | 0.478 [0.410, 0.547] | – | – | 15.08 s | 27.21 s | – | – | – | 0.0% |
 | C1_cheap | 0.080 [0.063, 0.098] | -0.398 [-0.467, -0.329] | 65.9% | 4.65 s | 10.14 s | – | – | – | 100.0% |
 | C2_rules | 0.358 [0.287, 0.431] | -0.120 [-0.162, -0.085] | 11.3% | 11.50 s | 27.20 s | – | – | – | 29.4% |
 | C3_learned | 0.478 [0.410, 0.547] | +0.000 [+0.000, +0.000] | 0.0% | 15.08 s | 27.21 s | – | – | – | 0.0% |
 | C4_cascade | 0.464 [0.396, 0.532] | -0.015 [-0.034, +0.000] | -31.0% | 19.58 s | 37.21 s | – | – | 97.9% | 2.1% |
-| C5_learned+cache | 0.507 [0.438, 0.576] | +0.029 [+0.004, +0.059] | 46.7% | 10.81 s | 24.50 s | 40.6% | 0.0% | – | 0.0% |
-| C6_full | 0.461 [0.400, 0.524] | -0.017 [-0.056, +0.021] | 56.9% | 6.46 s | 20.50 s | 40.6% | 0.0% | – | 0.0% |
+| C5_learned+cache | 0.507 [0.438, 0.576] | +0.029 [+0.004, +0.059] | 46.7% | 10.85 s | 24.50 s | 40.6% | 0.0% | – | 0.0% |
+| C6_full | 0.461 [0.400, 0.524] | -0.017 [-0.056, +0.021] | 56.9% | 6.37 s | 20.50 s | 40.6% | 0.0% | – | 0.0% |
 <!-- /table -->
 
 ![Pareto chart](docs/IMAGES/pareto.png)
@@ -56,25 +56,62 @@ How to read this:
 ### Regression gate on real degradations
 
 <!-- table:gate -->
-_Not run yet._
+| Change | Expected | Gate | Largest drop |
+|---|---|---|---|
+| no-op (same prompt) | pass | pass | token_f1 +0.000 [+0.000, +0.000] |
+| prompt v3-degraded | fail | fail | token_f1 -0.183 [-0.306, -0.065] |
+| broken retrieval | fail | fail | retrieval_hit -0.983 [-1.000, -0.950] |
+
+Repeated paired bootstrap resamples of one run (real per-example scores, token F1 only):
+
+| Case | n per run | Runs | Gate failed |
+|---|---|---|---|
+| noise: 5% of answers randomly re-scored | 60 | 200 | 0.0% |
+| prompt v3-degraded | 60 | 200 | 74.5% |
+| broken retrieval | 60 | 200 | 100.0% |
 <!-- /table -->
 
 ### Judge calibration
 
 <!-- table:judge -->
-_Not run yet._
+Judge `local/SmolLM2-360M-Instruct-q4`; labels: constructed (SQuAD gold), not human. 30 parseable verdicts, 27 unparseable. Accuracy 0.633, **κ = 0.286** (threshold 0.6), so the judge is **not trusted for gating**. Confusion: {'label0_judge0': 9, 'label0_judge1': 8, 'label1_judge0': 3, 'label1_judge1': 10}.
+
+- Position bias: **not measurable: the judge gave no parseable pairwise verdict**.
+- Verbosity bias: **too few parseable pairs to say anything (n = 1)**.
+- Self-preference: judge-minus-F1 gap on its own outputs vs the strong model's +0.334 (n = 16 and 13).
+- Human agreement: not available: grade human_labels.todo.jsonl and save it as human_labels.jsonl.
 <!-- /table -->
 
 ### Fault injection (simulated traffic, virtual time)
 
 <!-- table:faults -->
-_Not run yet._
+| Fault | App | Detected | Median time to detect | Max | First alert names the right cause | Alerts on other apps |
+|---|---|---|---|---|---|---|
+| outage | sim-chat | 3/3 | 1 min | 1 min | 3/3 | 0 |
+| rate_limit | sim-search | 3/3 | 1 min | 1 min | 3/3 | 0 |
+| latency | summarizer | 3/3 | 1 min | 1 min | 3/3 | 0 |
+| prompt_regression | tickettriage | 3/3 | 2 min | 2 min | 3/3 | 0 |
+| prompt_regression | docsqa | 3/3 | 2 min | 2 min | 3/3 | 0 |
+| retrieval_break | docsqa | 3/3 | 1 min | 1 min | 3/3 | 0 |
+| cost_spike | sim-email | 3/3 | 1 min | 1 min | 3/3 | 0 |
+| drift | sim-translate | 3/3 | 4 min | 4 min | 3/3 | 1 |
+
+False alarms: 2 during pre-fault warm-up; 1 in 60 app-hours of stationary traffic (0.40 per app-day). virtual-time simulation with synthetic signals; detection granularity is one minute.
 <!-- /table -->
 
 ### Gateway overhead
 
 <!-- table:load -->
-_Not run yet._
+| Tracing | Scenario | Requests/s | Overhead p50 | Overhead p95 |
+|---|---|---|---|---|
+| tracing_off | sequential | 16 | 12.8 ms | 14.3 ms |
+| tracing_off | concurrent | 234 | 18.9 ms | 124.7 ms |
+| tracing_off | cache_hits | 297 | 3.0 ms | 4.5 ms |
+| tracing_on | sequential | 16 | 13.1 ms | 14.4 ms |
+| tracing_on | concurrent | 304 | 13.0 ms | 33.6 ms |
+| tracing_on | cache_hits | 393 | 2.3 ms | 3.3 ms |
+
+Mock provider latency 50 ms; client and server on the same machine; overhead includes loopback HTTP and the client.
 <!-- /table -->
 
 ## Setup
@@ -114,6 +151,9 @@ Reproduce: `make bench` (replays the committed recordings), `make eval-smoke`, `
 - TicketTriage tickets are synthetic templates shared across splits, so learned-router results on them are optimistic.
 - Paraphrases in W1 are templated (a prefix). Real paraphrases are harder to match and easier to confuse.
 - Fault detection is measured on simulated signals that were designed alongside the detectors.
+- The dashboard demo data (`simulate --seed-demo`) runs at a quarter of normal traffic with relaxed `min_samples`, so it shows many more open alerts than the fault report would predict. Low traffic makes the detectors noisy. The demo's "saved by cache" tile reads $0 because simulated spans do not record savings.
+- Gateway overhead was measured on Windows, where timer resolution (about 15 ms) may inflate the non-cached overhead. The cache-hit row has no sleep, so it is the cleaner measure.
+- The gate-validation rates come from bootstrap resamples of one 60-example run, not from independent runs.
 - Alert rules, budgets and online sampling changed through the API do not reach running processes; edit the YAML and restart.
 
 ## Data

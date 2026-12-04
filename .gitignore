@@ -16,3 +16,6 @@ frontend/dist/
 .pgdata/
 spans-buffer.jsonl
 bench/hf_cache/
+demo.db-*
+bench/*.log
+bench/runs/

@@ -1,18 +1,0 @@
-Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights:  16%|█▌        | 31/199 [00:00<00:00, 290.26it/s]Loading weights:  37%|███▋      | 73/199 [00:00<00:00, 327.11it/s]Loading weights:  53%|█████▎    | 106/199 [00:00<00:00, 268.16it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 464.55it/s]
-Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
-record 0/716 live=0 0s
-record 50/716 live=0 0s
-record 100/716 live=0 0s
-record 150/716 live=0 0s
-record 200/716 live=6 225s
-record 250/716 live=56 964s
-record 300/716 live=106 1328s
-record 350/716 live=156 1624s
-record 400/716 live=206 1855s
-record 450/716 live=256 2168s
-record 500/716 live=306 3057s
-record 550/716 live=356 3768s
-record 600/716 live=406 4278s
-record 650/716 live=456 4892s
-record 700/716 live=506 5258s
-{'planned': 716, 'done': 716, 'live': 521}

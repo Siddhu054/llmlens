@@ -64,7 +64,8 @@ async def main(mode: str = "auto", n: int = 48) -> dict[str, Any]:
     out["pairwise"] = {**position_bias(res), "correct_winner_rate": right / len(res)}
     # Self-preference: judge-minus-F1 gap on its own family's outputs vs the generator's.
     if family(s.model_judge) != family(s.model_strong):
-        own, other = [], []
+        own: list[float] = []
+        other: list[float] = []
         try:
             for ex in exs[:20]:
                 req = wl.make_request("docsqa", ex["input"], r)

@@ -1,0 +1,21 @@
+<!doctype html><meta charset=utf-8><title>LLMLens eval</title><pre>### ✅ Eval gate: `summarizer` passed
+
+dataset `eb32df87f242` · 20 examples · model `local/Qwen2.5-0.5B-Instruct-q4` · judge `none` · prompt `v1` · live LLM calls 0 · run cost at configured prices $0.0021
+
+| Metric | n | Baseline | Candidate (CI) | Diff | CI of diff | Effect d | Result |
+|---|---|---|---|---|---|---|---|
+| rouge_l | 20 | 0.330 | 0.330 [0.280, 0.387] | +0.000 | [+0.000, +0.000] | 0.000 | pass |
+| rouge1 | 20 | 0.409 | 0.409 [0.353, 0.467] | +0.000 | [+0.000, +0.000] | 0.000 | pass |
+| length_ok | 20 | 1.000 | 1.000 [1.000, 1.000] | +0.000 | [+0.000, +0.000] | 0.000 | pass |
+
+
+&lt;details&gt;&lt;summary&gt;Lowest-scoring examples&lt;/summary&gt;
+
+- `sm0014` score 0.15: &#x27;#Person1# decided to buy a motorcycle.&#x27;
+- `sm0012` score 0.17: &#x27;#Person1# decided to have a look at #Person2# and concluded that they were having a rash or allergy.&#x27;
+- `sm0006` score 0.21: &#x27;#Person1# decided to buy a white cotton dress.&#x27;
+- `sm0009` score 0.21: &#x27;#Person1# and #Person2# discuss the value of a book that was published in the past and is still in good condition.&#x27;
+- `sm0007` score 0.23: &quot;#Person1# asks about the country&#x27;s exports and imports. #Person2# shares their country&#x27;s exports and imports, including coal, copper, and oil. #Person1# inquire&quot;
+
+&lt;/details&gt;
+</pre>

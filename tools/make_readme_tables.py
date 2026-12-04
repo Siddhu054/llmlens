@@ -73,15 +73,20 @@ def blocks() -> dict[str, str]:
         out["load"] = md(["Tracing", "Scenario", "Requests/s", "Overhead p50", "Overhead p95"], rows) + f"\n\nMock provider latency {x['mock_latency_ms']} ms; {x['note']}."
     if g := load("gate_validation"):
         out["gate"] = (md(["Change", "Expected", "Gate", "Largest drop"], [[r["case"], r["expected"], r["verdict"], r["worst"]] for r in g["real"]])
-                       + "\n\nRepeated subsampling (real per-example scores):\n\n" + md(["Case", "n per run", "Runs", "Gate failed"], [[r["case"], str(r["n"]), str(r["runs"]), pc(r["fail_rate"])] for r in g["resampled"]]))
+                       + "\n\nRepeated paired bootstrap resamples of one run (real per-example scores, token F1 only):\n\n" + md(["Case", "n per run", "Runs", "Gate failed"], [[r["case"], str(r["n"]), str(r["runs"]), pc(r["fail_rate"])] for r in g["resampled"]]))
     p = ROOT / "evals/reports/calibration.json"
     if p.exists():
         c = json.loads(p.read_text(encoding="utf-8"))
         a = c["agreement"]
         vb = c["verbosity_bias_wrong_answers"]
-        out["judge"] = (f"Judge `{c['judge']}`; labels: {c['label_source']}. n = {a['n']} ({a['unparseable']} unparseable), accuracy {a.get('accuracy', 0):.3f}, **κ = {a.get('kappa', 0):.3f}** (threshold {a.get('kappa_min')}), confusion {a.get('confusion')}. "
-                        f"Position bias: first slot preferred in both orders {pc(c['pairwise']['first_bias_rate'])}, second slot {pc(c['pairwise']['second_bias_rate'])}, inconsistent {pc(c['pairwise']['inconsistent_rate'])}, correct winner {pc(c['pairwise']['correct_winner_rate'])}. "
-                        f"Verbosity: wrong answers flipped to correct by padding {pc(vb.get('flip_up_rate'))}. Self-preference: {c.get('self_preference')}. Human labels: {c['human_agreement']}.")
+        pw, sp = c["pairwise"], c.get("self_preference", {})
+        pair = ("**not measurable: the judge gave no parseable pairwise verdict**" if not pw["n"] else
+                f"n = {pw['n']}; first slot preferred in both orders {pc(pw['first_bias_rate'])}, second slot {pc(pw['second_bias_rate'])}, inconsistent {pc(pw['inconsistent_rate'])}, correct winner {pc(pw['correct_winner_rate'])}")
+        verb = (f"**too few parseable pairs to say anything (n = {vb['n']})**" if vb["n"] < 10 else f"wrong answers flipped to correct by padding {pc(vb.get('flip_up_rate'))} (n = {vb['n']})")
+        pref = f"judge-minus-F1 gap on its own outputs vs the strong model's {sp['gap']:+.3f} (n = {sp['n_same']:.0f} and {sp['n_other']:.0f})" if "gap" in sp else "not measured"
+        out["judge"] = (f"Judge `{c['judge']}`; labels: {c['label_source']}. {a['n']} parseable verdicts, {a['unparseable']} unparseable. Accuracy {a.get('accuracy', 0):.3f}, **κ = {a.get('kappa', 0):.3f}** "
+                        f"(threshold {a.get('kappa_min')}), so the judge is **{'trusted' if c['trusted_for_gating'] else 'not trusted for gating'}**. Confusion: {a.get('confusion')}.\n\n"
+                        f"- Position bias: {pair}.\n- Verbosity bias: {verb}.\n- Self-preference: {pref}.\n- Human agreement: {c['human_agreement']}.")
     return out
 
 

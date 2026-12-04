@@ -56,7 +56,8 @@ def stream(w: str, n: int, retriever: Any = None, seed: int = 0) -> list[Item]:
     exs = load(app, "test")
     rng.shuffle(exs)
     weights = [1 / (i + 1) ** 0.6 for i in range(len(exs))]
-    items, seen = [], set()
+    items: list[Any] = []
+    seen: set[Any] = set()
     for _ in range(n):
         if w == "W1":
             ex = rng.choices(exs, weights)[0]

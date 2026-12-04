@@ -1,0 +1,115 @@
+{
+ "cases": [
+  {
+   "fault": "outage",
+   "app": "sim-chat",
+   "runs": 3,
+   "detected": 3,
+   "median_ttd_min": 1.0,
+   "max_ttd_min": 1.0,
+   "first_alert_correct": 3,
+   "false_alarms_before": 0,
+   "alerts_on_other_apps": 0
+  },
+  {
+   "fault": "rate_limit",
+   "app": "sim-search",
+   "runs": 3,
+   "detected": 3,
+   "median_ttd_min": 1.0,
+   "max_ttd_min": 1.0,
+   "first_alert_correct": 3,
+   "false_alarms_before": 0,
+   "alerts_on_other_apps": 0
+  },
+  {
+   "fault": "latency",
+   "app": "summarizer",
+   "runs": 3,
+   "detected": 3,
+   "median_ttd_min": 1.0,
+   "max_ttd_min": 1.0,
+   "first_alert_correct": 3,
+   "false_alarms_before": 0,
+   "alerts_on_other_apps": 0
+  },
+  {
+   "fault": "prompt_regression",
+   "app": "tickettriage",
+   "runs": 3,
+   "detected": 3,
+   "median_ttd_min": 2.0,
+   "max_ttd_min": 2.0,
+   "first_alert_correct": 3,
+   "false_alarms_before": 2,
+   "alerts_on_other_apps": 0
+  },
+  {
+   "fault": "prompt_regression",
+   "app": "docsqa",
+   "runs": 3,
+   "detected": 3,
+   "median_ttd_min": 2.0,
+   "max_ttd_min": 2.0,
+   "first_alert_correct": 3,
+   "false_alarms_before": 0,
+   "alerts_on_other_apps": 0
+  },
+  {
+   "fault": "retrieval_break",
+   "app": "docsqa",
+   "runs": 3,
+   "detected": 3,
+   "median_ttd_min": 1.0,
+   "max_ttd_min": 1.0,
+   "first_alert_correct": 3,
+   "false_alarms_before": 0,
+   "alerts_on_other_apps": 0
+  },
+  {
+   "fault": "cost_spike",
+   "app": "sim-email",
+   "runs": 3,
+   "detected": 3,
+   "median_ttd_min": 1.0,
+   "max_ttd_min": 1.0,
+   "first_alert_correct": 3,
+   "false_alarms_before": 0,
+   "alerts_on_other_apps": 0
+  },
+  {
+   "fault": "drift",
+   "app": "sim-translate",
+   "runs": 3,
+   "detected": 3,
+   "median_ttd_min": 4.0,
+   "max_ttd_min": 4.0,
+   "first_alert_correct": 3,
+   "false_alarms_before": 0,
+   "alerts_on_other_apps": 1
+  }
+ ],
+ "stationary": [
+  {
+   "seed": 0,
+   "alerts": 0,
+   "rules": []
+  },
+  {
+   "seed": 1,
+   "alerts": 1,
+   "rules": [
+    "cost_spike:tickettriage@101"
+   ]
+  },
+  {
+   "seed": 2,
+   "alerts": 0,
+   "rules": []
+  }
+ ],
+ "stationary_app_hours": 60.0,
+ "false_alarms_per_app_day": 0.4,
+ "level": 1.0,
+ "note": "virtual-time simulation with synthetic signals; detection granularity is one minute"
+}

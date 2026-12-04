@@ -186,15 +186,16 @@ function Cost() {
 function Compare() {
   const [d, e] = useApi('/compare/latest-benchmark'), [w, setW] = useState('all'), tb: J = d?.table ?? {}
   const pts: J[] = Object.entries(tb).map(([name, t]: any) => ({ name, ...t[w], err: [t[w].quality - t[w].lo, t[w].hi - t[w].quality] }))
+  pts.forEach(p => { const same = pts.filter(q => q.cost_per_1k === p.cost_per_1k && q.quality === p.quality); p.label = same[0] === p ? same.map(q => q.name).join(' = ') : '' })
   const front = (p: J) => !pts.some(q => q.cost_per_1k <= p.cost_per_1k && q.quality >= p.quality && (q.cost_per_1k < p.cost_per_1k || q.quality > p.quality))
   return <><h2>Model and configuration comparison</h2><State e={e} d={d}>{!pts.length ? <p className="muted">No benchmark results. Run <code>llmlens bench run</code>.</p> : <>
     <div className="row"><select aria-label="Workload" value={w} onChange={x => setW(x.target.value)}><option value="all">all workloads</option><option value="W1">W1 DocsQA</option><option value="W2">W2 TicketTriage</option><option value="W3">W3 Summarizer</option></select>
       <small>{d.created} · strong {d.strong} · cheap {d.cheap} · τ={d.tau} θ={d.theta}</small></div>
     <div className="card"><h3>Quality vs cost (blue: Pareto frontier; bars: 95% CI)</h3><ResponsiveContainer width="100%" height={340}><ScatterChart margin={{ left: 10, right: 110, top: 16, bottom: 18 }}>
       <CartesianGrid stroke="var(--grid)" /><XAxis type="number" dataKey="cost_per_1k" domain={['auto', 'auto']} tickFormatter={x => `$${Number(x).toFixed(2)}`} stroke="var(--axis)" tick={tick} label={{ value: 'USD per 1000 requests (shadow prices)', position: 'insideBottom', offset: -10, ...tick }} />
-      <YAxis type="number" dataKey="quality" domain={['auto', 'auto']} tickFormatter={n3} stroke="var(--axis)" tick={tick} />
+      <YAxis type="number" dataKey="quality" domain={[0, 'auto']} tickFormatter={n3} stroke="var(--axis)" tick={tick} />
       <Tooltip content={({ payload }: any) => payload?.[0] ? <div style={{ ...tip, padding: 8, borderRadius: 6 }}><b>{payload[0].payload.name}</b><br />quality {n3(payload[0].payload.quality)}<br />cost {usd(payload[0].payload.cost_per_1k)}/1k<br />p50 {ms(payload[0].payload.p50)}</div> : null} />
-      <Scatter data={pts} isAnimationActive={false}>{pts.map(p => <Cell key={p.name} fill={front(p) ? 'var(--s1)' : 'var(--ink2)'} />)}<ErrorBar dataKey="err" direction="y" width={4} stroke="var(--axis)" /><LabelList dataKey="name" position="right" fill="var(--ink2)" fontSize={11} /></Scatter></ScatterChart></ResponsiveContainer></div>
+      <Scatter data={pts} isAnimationActive={false}>{pts.map(p => <Cell key={p.name} fill={front(p) ? 'var(--s1)' : 'var(--ink2)'} />)}<ErrorBar dataKey="err" direction="y" width={4} stroke="var(--ink2)" isAnimationActive={false} /><LabelList dataKey="label" position="right" fill="var(--ink2)" fontSize={11} /></Scatter></ScatterChart></ResponsiveContainer></div>
     <div className="card" style={{ marginTop: 12 }}><Table rows={pts} cols={[['Config', r => r.name], ['Quality (95% CI)', r => `${n3(r.quality)} [${n3(r.lo)}, ${n3(r.hi)}]`], ['Cost/1k', r => usd(r.cost_per_1k)], ['Saving', r => pc(r.cost_saving)], ['p50', r => ms(r.p50)],
       ['p95', r => ms(r.p95)], ['Cache hits', r => pc(r.hit_rate)], ['False hits', r => pc(r.false_hit_rate)], ['Escalated', r => pc(r.escalation)]]} /></div></>}</State></>
 }

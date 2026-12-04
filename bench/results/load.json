@@ -1,0 +1,56 @@
+{
+ "mock_latency_ms": 50,
+ "note": "client and server on the same machine; overhead includes loopback HTTP and the client",
+ "tracing_off": {
+  "sequential": {
+   "n": 400,
+   "concurrency": 1,
+   "rps": 15.91185937372407,
+   "overhead_p50_ms": 12.819550003041513,
+   "overhead_p95_ms": 14.299964991369052,
+   "latency_p95_ms": 64.29996499136905
+  },
+  "concurrent": {
+   "n": 1200,
+   "concurrency": 20,
+   "rps": 234.0683384746135,
+   "overhead_p50_ms": 18.945199993322603,
+   "overhead_p95_ms": 124.68827500197207,
+   "latency_p95_ms": 174.68827500197207
+  },
+  "cache_hits": {
+   "n": 400,
+   "concurrency": 1,
+   "rps": 296.5580801962367,
+   "overhead_p50_ms": 3.0173499981174245,
+   "overhead_p95_ms": 4.5279800127900645,
+   "latency_p95_ms": 4.5279800127900645
+  }
+ },
+ "tracing_on": {
+  "sequential": {
+   "n": 400,
+   "concurrency": 1,
+   "rps": 15.886856161669277,
+   "overhead_p50_ms": 13.117000005149748,
+   "overhead_p95_ms": 14.438525003060931,
+   "latency_p95_ms": 64.43852500306093
+  },
+  "concurrent": {
+   "n": 1200,
+   "concurrency": 20,
+   "rps": 304.1935360387229,
+   "overhead_p50_ms": 13.029450000612997,
+   "overhead_p95_ms": 33.60877499872003,
+   "latency_p95_ms": 83.60877499872002
+  },
+  "cache_hits": {
+   "n": 400,
+   "concurrency": 1,
+   "rps": 393.1218226532596,
+   "overhead_p50_ms": 2.2842999969725497,
+   "overhead_p95_ms": 3.2829450043209336,
+   "latency_p95_ms": 3.2829450043209336
+  }
+ }
+}

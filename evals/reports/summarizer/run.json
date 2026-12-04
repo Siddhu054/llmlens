@@ -1,0 +1,203 @@
+{
+ "app": "summarizer",
+ "model": "local/Qwen2.5-0.5B-Instruct-q4",
+ "judge": null,
+ "prompt_version": "v1",
+ "dataset_version": "eb32df87f242",
+ "n": 20,
+ "scores": {
+  "rouge_l": {
+   "sm0000": 0.24561403508771928,
+   "sm0001": 0.45161290322580644,
+   "sm0002": 0.30303030303030304,
+   "sm0003": 0.26666666666666666,
+   "sm0004": 0.3,
+   "sm0005": 0.64,
+   "sm0006": 0.21052631578947367,
+   "sm0007": 0.2318840579710145,
+   "sm0008": 0.3333333333333333,
+   "sm0009": 0.21052631578947367,
+   "sm0010": 0.5882352941176471,
+   "sm0011": 0.42105263157894735,
+   "sm0012": 0.17142857142857143,
+   "sm0013": 0.358974358974359,
+   "sm0014": 0.15384615384615385,
+   "sm0015": 0.36363636363636365,
+   "sm0016": 0.3125,
+   "sm0017": 0.38095238095238093,
+   "sm0018": 0.34782608695652173,
+   "sm0019": 0.3157894736842105
+  },
+  "rouge1": {
+   "sm0000": 0.3157894736842105,
+   "sm0001": 0.5454545454545454,
+   "sm0002": 0.30303030303030304,
+   "sm0003": 0.26666666666666666,
+   "sm0004": 0.4444444444444444,
+   "sm0005": 0.64,
+   "sm0006": 0.21052631578947367,
+   "sm0007": 0.4057971014492754,
+   "sm0008": 0.3333333333333333,
+   "sm0009": 0.3157894736842105,
+   "sm0010": 0.5882352941176471,
+   "sm0011": 0.5263157894736842,
+   "sm0012": 0.2857142857142857,
+   "sm0013": 0.358974358974359,
+   "sm0014": 0.3076923076923077,
+   "sm0015": 0.36363636363636365,
+   "sm0016": 0.3125,
+   "sm0017": 0.4,
+   "sm0018": 0.6206896551724138,
+   "sm0019": 0.631578947368421
+  },
+  "length_ok": {
+   "sm0000": 1.0,
+   "sm0001": 1.0,
+   "sm0002": 1.0,
+   "sm0003": 1.0,
+   "sm0004": 1.0,
+   "sm0005": 1.0,
+   "sm0006": 1.0,
+   "sm0007": 1.0,
+   "sm0008": 1.0,
+   "sm0009": 1.0,
+   "sm0010": 1.0,
+   "sm0011": 1.0,
+   "sm0012": 1.0,
+   "sm0013": 1.0,
+   "sm0014": 1.0,
+   "sm0015": 1.0,
+   "sm0016": 1.0,
+   "sm0017": 1.0,
+   "sm0018": 1.0,
+   "sm0019": 1.0
+  }
+ },
+ "outputs": {
+  "sm0000": "#Person1# and #Person2# were talking about the bus ride from Berlin to their respective destinations. #Person1# was surprised by the bus smell and the loud sleeping guy next to him, but #Person2# was more concerned about the environmental impact and the health of the passengers.",
+  "sm0001": "#Person1# and #Person2# decided to merge their companies, U-Tunes and Murphy Music, into one.",
+  "sm0002": "#Person1# and #Person2# discuss the potential impact of home video players on the movie industry and the need for a shift towards a more interactive and community-oriented experience.",
+  "sm0003": "#Person1# decides to develop the film.",
+  "sm0004": "#Person1# decides to listen to music to calm down and think about the cause of her anger. #Person2# suggests listening to classical music, jogging, yoga, or taking a walk to relieve anger.",
+  "sm0005": "#Person1# and #Person2# discuss popular sports in their country.",
+  "sm0006": "#Person1# decided to buy a white cotton dress.",
+  "sm0007": "#Person1# asks about the country's exports and imports. #Person2# shares their country's exports and imports, including coal, copper, and oil. #Person1# inquires about the country's recent discovery of precious stone deposits. #Person2# responds that the country has a self-sufficient economy and focuses on natural resources.",
+  "sm0008": "#Person1# decided to ask #Person2# about their favorite class.",
+  "sm0009": "#Person1# and #Person2# discuss the value of a book that was published in the past and is still in good condition.",
+  "sm0010": "#Person1# decided to show a picture of her new puppy.",
+  "sm0011": "#Person2# decided to pay for the broken reading lamp.",
+  "sm0012": "#Person1# decided to have a look at #Person2# and concluded that they were having a rash or allergy.",
+  "sm0013": "#Person1# asks how to use the machines and decides to buy soap.",
+  "sm0014": "#Person1# decided to buy a motorcycle.",
+  "sm0015": "#Person1# borrowed $50 from #Person2# without asking any questions.",
+  "sm0016": "#Person1# asks about the travel certificate and the language skills of the tour guide. #Person2# confirms he is bilingual and can speak English and Russian.",
+  "sm0017": "#Person1# signs the Export L/C from Tokyo to Sayuri Beds, and completes the transaction.",
+  "sm0018": "#Person1# and #Person2# decide to go outside and have lunch.",
+  "sm0019": "#Person1# asks for Chinese food and #Person2# provides it."
+ },
+ "missing": {
+  "rouge_l": 0,
+  "rouge1": 0,
+  "length_ok": 0
+ },
+ "cost_usd": 0.0020935600000000004,
+ "live_calls": 0,
+ "warnings": [],
+ "created_at": 1796341005.3253703,
+ "worst": [
+  {
+   "id": "sm0014",
+   "score": 0.15384615384615385,
+   "output": "#Person1# decided to buy a motorcycle."
+  },
+  {
+   "id": "sm0012",
+   "score": 0.17142857142857143,
+   "output": "#Person1# decided to have a look at #Person2# and concluded that they were having a rash or allergy."
+  },
+  {
+   "id": "sm0006",
+   "score": 0.21052631578947367,
+   "output": "#Person1# decided to buy a white cotton dress."
+  },
+  {
+   "id": "sm0009",
+   "score": 0.21052631578947367,
+   "output": "#Person1# and #Person2# discuss the value of a book that was published in the past and is still in good condition."
+  },
+  {
+   "id": "sm0007",
+   "score": 0.2318840579710145,
+   "output": "#Person1# asks about the country's exports and imports. #Person2# shares their country's exports and imports, including coal, copper, and oil. #Person1# inquires about the country's recent discovery of precious stone deposits. #Person2# responds that the country has a self-sufficient economy and focuses on natural resources."
+  }
+ ],
+ "gate": {
+  "passed": true,
+  "metrics": [
+   {
+    "metric": "rouge_l",
+    "n": 20,
+    "candidate": 0.3303717623034473,
+    "candidate_ci": [
+     0.2796441859154329,
+     0.38680997165276537
+    ],
+    "baseline": 0.33037176230344734,
+    "diff": 0.0,
+    "diff_ci": [
+     0.0,
+     0.0
+    ],
+    "effect_size": 0.0,
+    "p_mcnemar": null,
+    "threshold": null,
+    "gating": true,
+    "status": "pass",
+    "reason": ""
+   },
+   {
+    "metric": "rouge1",
+    "n": 20,
+    "candidate": 0.40880843298429725,
+    "candidate_ci": [
+     0.3531225803618896,
+     0.4669563112041482
+    ],
+    "baseline": 0.40880843298429725,
+    "diff": 0.0,
+    "diff_ci": [
+     0.0,
+     0.0
+    ],
+    "effect_size": 0.0,
+    "p_mcnemar": null,
+    "threshold": null,
+    "gating": true,
+    "status": "pass",
+    "reason": ""
+   },
+   {
+    "metric": "length_ok",
+    "n": 20,
+    "candidate": 1.0,
+    "candidate_ci": [
+     1.0,
+     1.0
+    ],
+    "baseline": 1.0,
+    "diff": 0.0,
+    "diff_ci": [
+     0.0,
+     0.0
+    ],
+    "effect_size": 0.0,
+    "p_mcnemar": 1.0,
+    "threshold": null,
+    "gating": true,
+    "status": "pass",
+    "reason": ""
+   }
+  ],
+  "notes": []
+ }
+}

@@ -31,7 +31,7 @@ async def main(mode: str = "auto") -> dict[str, Any]:
         runs[case] = r
         w = min((m for m in g.metrics if m.diff is not None), key=lambda m: m.diff)  # type: ignore[arg-type,return-value]
         real.append({"case": case, "expected": exp, "verdict": "pass" if g.passed else "fail", "worst": f"{w.metric} {w.diff:+.3f} [{w.diff_ci[0]:+.3f}, {w.diff_ci[1]:+.3f}]"})  # type: ignore[index]
-    # Repeated runs on random subsets. Noise case: permute which arm each example's small jitter goes to.
+    # Repeated runs on paired bootstrap resamples (with replacement; GATE_N of GATE_N without it would repeat one set).
     rng, cfg = np.random.default_rng(0), GateConfig(**load_config("docsqa")["gate"])
     ids = list(base["scores"]["token_f1"])
     res = []
@@ -39,14 +39,14 @@ async def main(mode: str = "auto") -> dict[str, Any]:
         for n in (60,):
             fails = 0
             for _ in range(200):
-                sub = list(rng.choice(ids, n, replace=False))
-                b = {"token_f1": {i: base["scores"]["token_f1"][i] for i in sub}}
+                sub = list(rng.choice(ids, n, replace=True))
+                b = {"token_f1": {f"{j}-{i}": base["scores"]["token_f1"][i] for j, i in enumerate(sub)}}
                 if cand is None:
                     c = dict(b["token_f1"])
-                    for i in rng.choice(sub, max(1, n // 20), replace=False):
-                        c[i] = float(rng.choice(list(b["token_f1"].values())))
+                    for key in rng.choice(list(c), max(1, n // 20), replace=False):
+                        c[key] = float(rng.choice(list(base["scores"]["token_f1"].values())))
                 else:
-                    c = {i: cand["scores"]["token_f1"][i] for i in sub}
+                    c = {f"{j}-{i}": cand["scores"]["token_f1"][i] for j, i in enumerate(sub)}
                 fails += not decide({"token_f1": c}, b, cfg).passed
             res.append({"case": case, "n": n, "runs": 200, "fail_rate": fails / 200})
     out = {"real": real, "resampled": res}

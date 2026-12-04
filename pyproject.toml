@@ -43,3 +43,7 @@ ignore = ["B008", "E501"]
 [tool.mypy]
 ignore_missing_imports = true
 python_version = "3.11"
+
+[[tool.mypy.overrides]]  # huge third-party packages; checking them takes tens of minutes
+module = ["torch.*", "transformers.*", "sentence_transformers.*", "litellm.*", "mlflow.*", "ragas.*", "sklearn.*", "scipy.*", "hdbscan.*", "onnxruntime.*", "datasets.*", "pandas.*", "matplotlib.*", "huggingface_hub.*", "openai.*", "langchain.*", "langchain_core.*", "langchain_openai.*"]
+follow_imports = "skip"

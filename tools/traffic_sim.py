@@ -137,7 +137,7 @@ class Sim:
         else:
             attrs["llmlens.response"] = resp
         st = "error" if err else "ok"
-        out = [{"trace_id": trace, "span_id": root, "parent_id": None, "name": "app.request", "kind": "app", "start": ts - 0.01, "end": end + 0.01, "status": st, "app_id": p.app, "attrs": {"llmlens.app": p.app}},
+        out: list[dict[str, Any]] = [{"trace_id": trace, "span_id": root, "parent_id": None, "name": "app.request", "kind": "app", "start": ts - 0.01, "end": end + 0.01, "status": st, "app_id": p.app, "attrs": {"llmlens.app": p.app}},
                {"trace_id": trace, "span_id": llm, "parent_id": root, "name": "llm.generate", "kind": "llm", "start": ts, "end": end, "status": st, "app_id": p.app, "attrs": attrs}]
         if p.kind == "rag":
             base = 0.35 if self.active(p.app, t, "retrieval_break") else 0.72
@@ -193,7 +193,7 @@ WARM, DUR, TAIL = 30, 30, 10
 
 async def fault_report(seeds: int = 5, stationary_minutes: int = 120, level: float = 1.0) -> dict[str, Any]:
     """Each case: 30 min normal, 30 min fault. Plus stationary runs to count false alarms."""
-    rows = []
+    rows: list[dict[str, Any]] = []
     for kind, app in CASES:
         ttd, correct, false_before, collateral = [], 0, 0, 0
         for s in range(seeds):
@@ -209,7 +209,7 @@ async def fault_report(seeds: int = 5, stationary_minutes: int = 120, level: flo
         rows.append({"fault": kind, "app": app, "runs": seeds, "detected": len(ttd), "median_ttd_min": float(np.median(ttd)) if ttd else None,
                      "max_ttd_min": max(ttd) if ttd else None, "first_alert_correct": correct, "false_alarms_before": false_before, "alerts_on_other_apps": collateral})
         print(rows[-1], flush=True)
-    quiet = []
+    quiet: list[dict[str, Any]] = []
     for s in range(seeds):
         fired = await run(Sim(seed=5000 + s, rpm_scale=0.6), stationary_minutes, *stack(s))
         quiet.append({"seed": s, "alerts": len(fired), "rules": [f"{a['rule']}:{a['app']}@{a['minute']:.0f}" for a in fired]})
