@@ -1,0 +1,66 @@
+x-app: &app
+  build: .
+  env_file: .env
+  restart: unless-stopped
+  volumes: [hf:/hf]
+  depends_on:
+    migrate: {condition: service_completed_successfully}
+    redis: {condition: service_healthy}
+
+services:
+  postgres:
+    image: postgres:16
+    environment: {POSTGRES_USER: llmlens, POSTGRES_DB: llmlens, POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:-llmlens}"}
+    volumes: [pg:/var/lib/postgresql/data]
+    healthcheck: {test: ["CMD-SHELL", "pg_isready -U llmlens"], interval: 3s, retries: 20}
+  redis:
+    image: redis/redis-stack-server:7.4.0-v1
+    healthcheck: {test: ["CMD", "redis-cli", "ping"], interval: 3s, retries: 20}
+  mlflow:
+    image: ghcr.io/mlflow/mlflow:v3.1.0
+    command: mlflow server --host 0.0.0.0 --backend-store-uri sqlite:////mlflow/mlflow.db --artifacts-destination /mlflow/artifacts --serve-artifacts
+    volumes: [mlflow:/mlflow]
+    ports: ["127.0.0.1:5000:5000"]
+  migrate:
+    build: .
+    env_file: .env
+    command: sh -c "llmlens db init && llmlens prompts sync"
+    depends_on: {postgres: {condition: service_healthy}}
+  gateway:
+    <<: *app
+    command: uvicorn --factory llmlens.gateway.app:main --host 0.0.0.0 --port 8000
+    ports: ["127.0.0.1:8000:8000"]
+  ingest-api:   # ingestion and the dashboard API share one service
+    <<: *app
+    command: uvicorn --factory llmlens.api.app:main --host 0.0.0.0 --port 8001
+    ports: ["127.0.0.1:8001:8001"]
+  workers:
+    <<: *app
+    command: python -m llmlens.online.workers
+  apps:         # docsqa, tickettriage and summarizer, separated by path
+    <<: *app
+    command: uvicorn --factory llmlens.apps.server:main --host 0.0.0.0 --port 8002
+    ports: ["127.0.0.1:8002:8002"]
+  frontend:
+    build: ./frontend
+    ports: ["127.0.0.1:8080:80"]
+    environment: {ADMIN_API_KEY: "${ADMIN_API_KEY:-}"}
+    depends_on: [ingest-api]
+  traffic-sim:
+    <<: *app
+    profiles: [sim]
+    command: llmlens simulate --live-url http://gateway:8000/v1 --seconds 86400 --rps 2
+  prometheus:
+    image: prom/prometheus:v2.54.1
+    profiles: [monitoring]
+    volumes: ["./config/prometheus.yml:/etc/prometheus/prometheus.yml:ro"]
+    ports: ["127.0.0.1:9090:9090"]
+  grafana:
+    image: grafana/grafana:11.2.0
+    profiles: [monitoring]
+    ports: ["127.0.0.1:3000:3000"]
+  ollama:
+    image: ollama/ollama:0.3.12
+    profiles: [local-llm]
+    ports: ["127.0.0.1:11434:11434"]
+volumes: {pg: {}, hf: {}, mlflow: {}}

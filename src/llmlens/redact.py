@@ -18,6 +18,8 @@ PATTERNS: list[tuple[str, re.Pattern[str]]] = [
 CONTENT_KEYS = {"prompt", "response", "query", "content", "context",
                 "llmlens.prompt", "llmlens.response", "llmlens.query", "llmlens.context"}
 
+ID_KEYS = {"trace_id", "span_id", "parent_id", "llmlens.cached_from"}  # hex ids can look like card numbers
+
 
 def redact(text: str) -> str:
     for name, pat in PATTERNS:
@@ -41,7 +43,7 @@ def for_storage(text: str, mode: str) -> str:
 def scrub(obj: Any, mode: str) -> Any:
     """Apply the storage mode to content-bearing keys; redact every other string unless mode is full."""
     if isinstance(obj, dict):
-        return {k: for_storage(v, mode) if isinstance(v, str) and k in CONTENT_KEYS else scrub(v, mode)
+        return {k: v if k in ID_KEYS else for_storage(v, mode) if isinstance(v, str) and k in CONTENT_KEYS else scrub(v, mode)
                 for k, v in obj.items()}
     if isinstance(obj, list):
         return [scrub(v, mode) for v in obj]

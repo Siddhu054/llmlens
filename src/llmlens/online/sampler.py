@@ -22,11 +22,12 @@ class Sampler:
     def keep(self, *, error: bool = False, feedback: int | None = None, query: str = "", cache: str = "miss") -> str | None:
         """The reason a trace is sampled, or None."""
         c = self.cfg
+        # Random first: "random" traces are an unbiased sample and alone feed quality trends.
         rates = [("random", c.rate)]
         if error:
-            rates.insert(0, ("error", c.errors))
+            rates.append(("error", c.errors))
         if feedback is not None and feedback < 0:
-            rates.insert(0, ("negative_feedback", c.negative_feedback))
+            rates.append(("negative_feedback", c.negative_feedback))
         if len(query.split()) > c.long_query_words:
             rates.append(("long_query", c.long_query_rate))
         if cache == "semantic":

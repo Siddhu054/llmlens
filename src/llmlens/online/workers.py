@@ -66,7 +66,7 @@ class OnlineWorker:
             if tr.user_feedback is not None:
                 scores.append(EvalScore(name="user_feedback", score=float(tr.user_feedback > 0), judged_by="user"))
             q = quality(scores)
-            if q is not None:
+            if q is not None and not call.error_type:  # errors have their own metric
                 scores.append(EvalScore(name="quality", score=q, judged_by="aggregate", rationale=why))
             results += [OnlineScore(trace_id=tr.trace_id, app_id=call.app_id, model=call.model,
                                     prompt_version=call.prompt_version, evaluator=s.name, score=s.score,

@@ -1,0 +1,9 @@
+.venv
+.git
+node_modules
+**/node_modules
+data/raw
+bench/runs
+mlruns
+*.db
+.env

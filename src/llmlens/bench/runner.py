@@ -38,9 +38,10 @@ def capped(req: LLMRequest) -> LLMRequest:
 
 
 class Bench:
-    def __init__(self, provider: RecordReplayProvider, emb: Embedder, strong: str, cheap: str, sizes: dict[str, int] | None = None):
+    def __init__(self, provider: RecordReplayProvider, emb: Embedder, strong: str, cheap: str, sizes: dict[str, int] | None = None,
+                 extra: list[str] | None = None):
         self.p, self.emb, self.strong, self.cheap = provider, emb, strong, cheap
-        self.sizes = sizes or SIZES
+        self.sizes, self.extra = sizes or SIZES, extra or []
         self.retriever = wl.qa.Retriever.from_file(emb=emb)
         self.streams = {w: wl.stream(w, n, self.retriever) for w, n in self.sizes.items()}
 
@@ -74,7 +75,30 @@ class Bench:
                 add(self.strong, self.request("docsqa", ex, v))
         for ex in wl.load("tickettriage", "test"):
             add(self.strong, self.request("tickettriage", ex, "v2"))
-        return sorted(out.values(), key=lambda x: x[0] != self.strong)
+        for m in self.extra:
+            for app in wl.PRIMARY:
+                for ex in wl.load(app, "test"):
+                    add(m, self.request(app, ex))
+        order = [self.strong, self.cheap, *self.extra]
+        return sorted(out.values(), key=lambda x: order.index(x[0]))
+
+    async def models(self) -> dict[str, Any]:
+        """Provider/model comparison on the same test examples."""
+        from llmlens.gateway.pricing import PriceBook
+
+        pb, out = PriceBook(), {}
+        for m in (self.strong, self.cheap, *self.extra):
+            out[m] = {}
+            for app in wl.PRIMARY:
+                q, cost, ms = [], [], []
+                for ex in wl.load(app, "test"):
+                    r = await self.p.complete(self.request(app, ex), m)
+                    q.append(wl.score(app, ex, r.text))
+                    cost.append(pb.cost(m, r.usage) or 0)
+                    ms.append(r.latency_ms)
+                i = bootstrap_mean(q)
+                out[m][app] = {"quality": i.mean, "lo": i.lo, "hi": i.hi, "cost_per_1k": 1000 * float(np.mean(cost)), "p50": float(np.percentile(ms, 50)), "p95": float(np.percentile(ms, 95)), "n": i.n}
+        return out
 
     async def record(self, limit_s: float = 1e9) -> dict[str, int]:
         plan, t0, done = self.plan(), time.time(), 0
@@ -291,7 +315,7 @@ async def run(mode: str = "replay", record_limit_s: float = 1e9) -> dict[str, An
     s = get_settings()
     emb = get_embedder()
     p = RecordReplayProvider(MultiProvider() if mode != "replay" else None, CASSETTE, "auto" if mode != "replay" else "replay")
-    b = Bench(p, emb, s.model_strong, s.model_cheap)
+    b = Bench(p, emb, s.model_strong, s.model_cheap, extra=[s.model_judge] if s.model_judge.startswith("local/") else [])
     if mode == "record":
         return await b.record(record_limit_s)
     run_dir = ROOT / "bench" / "runs" / time.strftime("%Y%m%d-%H%M%S")
@@ -305,6 +329,7 @@ async def run(mode: str = "replay", record_limit_s: float = 1e9) -> dict[str, An
     casc = await b.tune_cascade()
     router.save(ROOT / s.router_model_path)
     table = await b.main_table(router, sweep["theta"], {"min_avg_logprob": casc["chosen"]})
+    models = await b.models()
     abl, prm = await b.ablations(), await b.prompt_versions()
     pts = [{"name": c, "cost": t["all"]["cost_per_1k"], "quality": t["all"]["quality"], "lo": t["all"]["lo"], "hi": t["all"]["hi"]} for c, t in table.items()]
     (ROOT / "docs" / "IMAGES").mkdir(parents=True, exist_ok=True)
@@ -312,7 +337,7 @@ async def run(mode: str = "replay", record_limit_s: float = 1e9) -> dict[str, An
     plot([], str(ROOT / "docs/IMAGES/router_sweep.png"), "Learned router: cost-quality curve across τ (test split, macro average)", rinfo["test_sweep"])
     summary = {"created": time.strftime("%Y-%m-%d %H:%M:%S"), "strong": s.model_strong, "cheap": s.model_cheap, "sizes": b.sizes, "theta": sweep["theta"], "tau": router.tau,
                "cascade_logprob": casc["chosen"], "table": table, "pareto_front": frontier(pts)}
-    for n, o in (("summary", summary), ("router", rinfo), ("cascade", casc), ("cache_sweep", sweep), ("ablations", abl), ("prompt_versions", prm)):
+    for n, o in (("summary", summary), ("router", rinfo), ("cascade", casc), ("cache_sweep", sweep), ("ablations", abl), ("prompt_versions", prm), ("models", models)):
         save(n, o, run_dir)
     try:
         import mlflow

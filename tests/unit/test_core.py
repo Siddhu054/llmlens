@@ -233,6 +233,11 @@ def test_redaction():
     assert d["attrs"]["llmlens.prompt"].startswith("sha256:") and d["attrs"]["other"] == ["[EMAIL]"]
 
 
+def test_ids_are_never_redacted():
+    d = {"span_id": "4111111111111111", "trace_id": "4" * 32, "parent_id": "1234567890123456"}
+    assert scrub(d, "redacted") == d
+
+
 def test_keys_are_hashed():
     r = AppRegistry({"apps": {"a": {"key": "secret"}}})
     assert r.authenticate("Bearer secret").app_id == "a"

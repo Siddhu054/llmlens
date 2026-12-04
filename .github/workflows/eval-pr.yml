@@ -1,0 +1,25 @@
+name: eval-gate
+on:
+  pull_request:
+    paths: ["prompts/**", "src/llmlens/apps/**", "config/routing.yaml", "evals/**"]
+permissions: {contents: read, pull-requests: write}
+jobs:
+  eval-smoke:
+    runs-on: ubuntu-latest
+    env:
+      EMBEDDER: bge
+      MODEL_STRONG: local/Qwen2.5-1.5B-Instruct
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - run: pip install torch --index-url https://download.pytorch.org/whl/cpu && pip install -e ".[embeddings]"
+      - name: Eval smoke (replay; fails on unrecorded calls)
+        run: llmlens eval smoke
+      - name: Comment
+        if: always() && github.event.pull_request.head.repo.full_name == github.repository
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: test -f evals/reports/pr-comment.md && gh pr comment ${{ github.event.number }} --edit-last --create-if-none --body-file evals/reports/pr-comment.md
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: eval-report, path: evals/reports}

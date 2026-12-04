@@ -1,0 +1,3 @@
+scrape_configs:
+  - job_name: llmlens
+    static_configs: [{targets: ["gateway:8000", "ingest-api:8001"]}]

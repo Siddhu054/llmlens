@@ -7,5 +7,5 @@ rules:
   - {name: quality_drop,  metric: quality,       kind: cusum, direction: down, k: 0.5, h: 6, min_delta: 0.05, severity: critical, min_samples: 5, cooldown_s: 1800}
   - {name: retrieval_drop, metric: retrieval_score, kind: spike, direction: down, z: 5, min_ratio: 1.4, severity: critical, min_samples: 10, cooldown_s: 1800}
   - {name: schema_failures, metric: schema_failure_rate, kind: spike, direction: up, z: 5, min_delta: 0.10, severity: warning, min_samples: 10, cooldown_s: 1800}
-  - {name: query_drift,   metric: drift,         kind: threshold, above: 1.0, severity: warning, min_samples: 40, cooldown_s: 3600}
+  - {name: query_drift,   metric: drift,         kind: threshold, above: 1.3, confirm: 2, severity: warning, min_samples: 40, cooldown_s: 3600}
 warmup_buckets: 10

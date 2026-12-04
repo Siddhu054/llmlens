@@ -1,0 +1,250 @@
+{"id": "qa0000", "input": "What does Newcastle still contain many of?", "gold": ["theatres", "theatres."], "gold_chunk": "p0229", "split": "test"}
+{"id": "qa0001", "input": "What is Harvard's most intense rival?", "gold": ["Yale", "Yale University"], "gold_chunk": "p0086", "split": "train"}
+{"id": "qa0002", "input": "What is the largest traveling fair in Europe?", "gold": ["The Hoppings"], "gold_chunk": "p0247", "split": "test"}
+{"id": "qa0003", "input": "What do chloroplasts use their ribosomes for?", "gold": ["synthesize a small fraction of their proteins", "to synthesize a small fraction of their proteins"], "gold_chunk": "p0047", "split": "train"}
+{"id": "qa0004", "input": "Besides viniculture, what's a dominant economic sector of the Middle Rhine?", "gold": ["tourism"], "gold_chunk": "p0135", "split": "val"}
+{"id": "qa0005", "input": "What does a writer for the International Crisis Group think the concept of political Islam is a creation of?", "gold": ["Americans"], "gold_chunk": "p0000", "split": "train"}
+{"id": "qa0006", "input": "What type of architecture is represented in the majestic churches?", "gold": ["Gothic"], "gold_chunk": "p0237", "split": "test"}
+{"id": "qa0007", "input": "When did Germany invade Poland and in doing so start World War II?", "gold": ["1 September 1939", "September 1939"], "gold_chunk": "p0152", "split": "test"}
+{"id": "qa0008", "input": "What portion of Berlin's population spoke French by 1700?", "gold": ["one-fifth"], "gold_chunk": "p0147", "split": "val"}
+{"id": "qa0009", "input": "How many prime numbers exist?", "gold": ["infinitely", "infinitely many"], "gold_chunk": "p0203", "split": "test"}
+{"id": "qa0010", "input": "What does teaching on an island result in?", "gold": ["Extra pay"], "gold_chunk": "p0066", "split": "train"}
+{"id": "qa0011", "input": "How many intercollegiate sports does Harvard compete in NCAA division I", "gold": ["42"], "gold_chunk": "p0086", "split": "train"}
+{"id": "qa0012", "input": "What authority enforced the ban on the 95 Theses?", "gold": ["secular", "secular authorities", "secular authorities."], "gold_chunk": "p0054", "split": "train"}
+{"id": "qa0013", "input": "What do the services given by pharmacists provide?", "gold": ["direct patient care services that optimizes the use of medication and promotes health, wellness, and disease prevention", "optimizes the use of medication and promotes health, wellness, and disease prevention"], "gold_chunk": "p0051", "split": "train"}
+{"id": "qa0014", "input": "What kind of missions are the armed forces regularly deployed for?", "gold": ["in peacekeeping missions around the world", "peacekeeping"], "gold_chunk": "p0107", "split": "val"}
+{"id": "qa0015", "input": "What is the name of the commuter rail system?", "gold": ["Metrolink"], "gold_chunk": "p0113", "split": "val"}
+{"id": "qa0016", "input": "Where does the Rhine encounter it's tributary the Neckar?", "gold": ["Germany"], "gold_chunk": "p0162", "split": "test"}
+{"id": "qa0017", "input": "What is the weather type of Mallee and upper Wimmera?", "gold": ["semi-deserts", "warmest regions"], "gold_chunk": "p0004", "split": "train"}
+{"id": "qa0018", "input": "What is the enrollment of undergraduates at Harvard?", "gold": ["7,200"], "gold_chunk": "p0106", "split": "val"}
+{"id": "qa0019", "input": "In contrast how were Catholic saints portrayed?", "gold": ["frail", "frail Catholic saints"], "gold_chunk": "p0038", "split": "train"}
+{"id": "qa0020", "input": "When was the scale to measure the Rhine introduced?", "gold": ["1939"], "gold_chunk": "p0159", "split": "test"}
+{"id": "qa0021", "input": "When did Western governments support fledgling Islamists?", "gold": ["1970s", "During the 1970s", "the 1970s"], "gold_chunk": "p0020", "split": "train"}
+{"id": "qa0022", "input": "Some elements of the Brotherhood directed what action against the government?", "gold": ["violence"], "gold_chunk": "p0048", "split": "train"}
+{"id": "qa0023", "input": "Who runs the University of Chicago?", "gold": ["The Board of Trustees", "a board of trustees", "board of trustees"], "gold_chunk": "p0192", "split": "test"}
+{"id": "qa0024", "input": "When is the Members Debate held?", "gold": ["Immediately after Decision Time"], "gold_chunk": "p0082", "split": "train"}
+{"id": "qa0025", "input": "What was Disney-ABC Domestic Television previously known as?", "gold": ["Buena Vista Television"], "gold_chunk": "p0136", "split": "val"}
+{"id": "qa0026", "input": "What makes ctenophores different from all other animals?", "gold": ["by having colloblasts", "colloblasts", "having colloblasts"], "gold_chunk": "p0195", "split": "test"}
+{"id": "qa0027", "input": "Why are debates on proposed motions by an MSP conducted?", "gold": ["issues which may be of interest to a particular area such as a member's own constituency", "may be of interest to a particular area such as a member's own constituency", "not a Scottish minister"], "gold_chunk": "p0082", "split": "train"}
+{"id": "qa0028", "input": "How many seats does Victoria have in the Senate?", "gold": ["12"], "gold_chunk": "p0041", "split": "train"}
+{"id": "qa0029", "input": "Ciliary rosettes pump water into what to control buoyancy?", "gold": ["mesoglea", "the mesoglea"], "gold_chunk": "p0052", "split": "train"}
+{"id": "qa0030", "input": "When does the largest traveling fair in Europe take place?", "gold": ["every June"], "gold_chunk": "p0247", "split": "test"}
+{"id": "qa0031", "input": "Who is responsible for education in the country of Australia?", "gold": ["individual states", "individual states and territories", "the individual states and territories"], "gold_chunk": "p0223", "split": "test"}
+{"id": "qa0032", "input": "What was the dominant housing template when industrial centres were growing the fastest?", "gold": ["The Tyneside flat"], "gold_chunk": "p0015", "split": "train"}
+{"id": "qa0033", "input": "Who teaches the proper way of living in Islam?", "gold": ["ulemas"], "gold_chunk": "p0194", "split": "test"}
+{"id": "qa0034", "input": "What were the two Huguenot neighborhoods created in Berlin?", "gold": ["Dorotheenstadt and Friedrichstadt"], "gold_chunk": "p0147", "split": "val"}
+{"id": "qa0035", "input": "What is the name of the scheme that provides tuition and fee assistance to students due to excess enrollment?", "gold": ["Education Service Contracting"], "gold_chunk": "p0197", "split": "test"}
+{"id": "qa0036", "input": "When forces are from the presence of differnet objects, what law gives symmetry?", "gold": ["Newton's Third", "Newton's Third Law"], "gold_chunk": "p0187", "split": "test"}
+{"id": "qa0037", "input": "How many tree species are in the rainforest?", "gold": ["1,100", "more than 1,100"], "gold_chunk": "p0188", "split": "test"}
+{"id": "qa0038", "input": "How long did the fighting last in Seven Years War?", "gold": ["six years"], "gold_chunk": "p0146", "split": "val"}
+{"id": "qa0039", "input": "Who was the inventor of the atmospheric engine?", "gold": ["Thomas Newcomen"], "gold_chunk": "p0043", "split": "train"}
+{"id": "qa0040", "input": "The papers of which famous English Victorian author are collected in the library?", "gold": ["Charles Dickens"], "gold_chunk": "p0034", "split": "train"}
+{"id": "qa0041", "input": "Which park is home to the Fresno Chafffee Zoo?", "gold": ["Roeding Park"], "gold_chunk": "p0018", "split": "train"}
+{"id": "qa0042", "input": "What percentage of farmland grows wheat?", "gold": ["50%"], "gold_chunk": "p0114", "split": "val"}
+{"id": "qa0043", "input": "What non-Chinese empire did the Yuan dynasty succeed?", "gold": ["Mongol Empire"], "gold_chunk": "p0023", "split": "train"}
+{"id": "qa0044", "input": "What is the basic pay for a teacher, in Euros?", "gold": ["27,814", "€27,814"], "gold_chunk": "p0066", "split": "train"}
+{"id": "qa0045", "input": "What sort of waves did he claim to observe?", "gold": ["stationary", "stationary waves"], "gold_chunk": "p0181", "split": "test"}
+{"id": "qa0046", "input": "What did the V&A present in July 1973 as part of its youth outreach programme?", "gold": ["a rock concert", "present a rock concert"], "gold_chunk": "p0078", "split": "train"}
+{"id": "qa0047", "input": "What was required of Huguenot children after the Edict was revoked?", "gold": ["education of children as Catholics", "required education of children as Catholics"], "gold_chunk": "p0184", "split": "test"}
+{"id": "qa0048", "input": "In 2013-14, NBC finished behind what network in the ratings?", "gold": ["CBS"], "gold_chunk": "p0130", "split": "val"}
+{"id": "qa0049", "input": "What did Luther need to do to avoid excommunication?", "gold": ["recanted 41 sentences"], "gold_chunk": "p0084", "split": "train"}
+{"id": "qa0050", "input": "Which network broadcast the game in Spanish?", "gold": ["ESPN Deportes"], "gold_chunk": "p0178", "split": "test"}
+{"id": "qa0051", "input": "In what states are pharmacist clinicians given prescriptive and diagnostic authority?", "gold": ["North Carolina and New Mexico"], "gold_chunk": "p0183", "split": "test"}
+{"id": "qa0052", "input": "How many people belong to the university's Board of Trustees?", "gold": ["50"], "gold_chunk": "p0192", "split": "test"}
+{"id": "qa0053", "input": "Plants lack what kind of immune cells?", "gold": ["phagocytic", "phagocytic cells"], "gold_chunk": "p0193", "split": "test"}
+{"id": "qa0054", "input": "What denomination is the Diocesan School for Girls in Auckland affiliated with?", "gold": ["Anglican"], "gold_chunk": "p0071", "split": "train"}
+{"id": "qa0055", "input": "What was DATANET 1", "gold": ["public switched data network", "the public switched data network operated by the Dutch PTT Telecom", "was the public switched data network operated by the Dutch PTT Telecom"], "gold_chunk": "p0143", "split": "val"}
+{"id": "qa0056", "input": "When did ABC's New York flagship stations change their call signs?", "gold": ["May 1, 1953"], "gold_chunk": "p0157", "split": "test"}
+{"id": "qa0057", "input": "Who first played the Master in the 2007 series?", "gold": ["Derek Jacobi", "John Simm"], "gold_chunk": "p0211", "split": "test"}
+{"id": "qa0058", "input": "Why might customers order from internet pharmacies?", "gold": ["avoid the \"inconvenience\" of visiting a doctor", "avoid the \"inconvenience\" of visiting a doctor or to obtain medications which their doctors were unwilling to prescribe", "to avoid the \"inconvenience\" of visiting a doctor or to obtain medications which their doctors were unwilling to prescribe"], "gold_chunk": "p0249", "split": "test"}
+{"id": "qa0059", "input": "Along with Muslims, Jews and Protestant Christians, what religious group notably operates private schools?", "gold": ["Orthodox Christians", "Roman Catholic"], "gold_chunk": "p0100", "split": "val"}
+{"id": "qa0060", "input": "What dynasty came before the Yuan?", "gold": ["Mongol Empire", "Song dynasty", "the Song dynasty"], "gold_chunk": "p0023", "split": "train"}
+{"id": "qa0061", "input": "How many US states do no practice corporal punishment?", "gold": ["30"], "gold_chunk": "p0244", "split": "test"}
+{"id": "qa0062", "input": "What type of jihad does HT avoid engaging in?", "gold": ["armed", "armed jihad"], "gold_chunk": "p0095", "split": "train"}
+{"id": "qa0063", "input": "What team did Rivera play for in Super Bowl XX?", "gold": ["Bears", "Chicago Bears", "the Chicago Bears"], "gold_chunk": "p0061", "split": "train"}
+{"id": "qa0064", "input": "Upon what chemical characteristic is oxygen's solubility dependent?", "gold": ["temperature"], "gold_chunk": "p0127", "split": "val"}
+{"id": "qa0065", "input": "Who originally hosted Who Wants to Be a Millionaire for ABC?", "gold": ["Regis Philbin"], "gold_chunk": "p0021", "split": "train"}
+{"id": "qa0066", "input": "Where do juvenile platyctenids live?", "gold": ["among the plankton"], "gold_chunk": "p0089", "split": "train"}
+{"id": "qa0067", "input": "What was redesigned to allow better maneuverability in the LRV?", "gold": ["Block II spacesuit", "the mass of the CSM and LM"], "gold_chunk": "p0067", "split": "train"}
+{"id": "qa0068", "input": "What change in conditions may make the Amazon rainforest unsustainable?", "gold": ["reduced rainfall and increased temperatures", "severely reduced rainfall and increased temperatures"], "gold_chunk": "p0170", "split": "test"}
+{"id": "qa0069", "input": "Why did the exiled Polish government in London order the underground Home Army to seize control of Warsaw prior to the arrival of the Red Army?", "gold": ["Stalin was hostile to the idea of an independent Poland"], "gold_chunk": "p0080", "split": "train"}
+{"id": "qa0070", "input": "How are eggs and sperm released?", "gold": ["pores in the epidermis", "via pores in the epidermis"], "gold_chunk": "p0174", "split": "test"}
+{"id": "qa0071", "input": "When was Johann Tetzel sent by the Roman Catholic Church to Germany to sell indulgences?", "gold": ["1516"], "gold_chunk": "p0144", "split": "val"}
+{"id": "qa0072", "input": "Why was Tetzel seeking money in Germany?", "gold": ["rebuild St. Peter's Basilica"], "gold_chunk": "p0144", "split": "val"}
+{"id": "qa0073", "input": "Who introduced plague to Europe?", "gold": ["Genoese traders"], "gold_chunk": "p0128", "split": "val"}
+{"id": "qa0074", "input": "What is tuition for 2012 - 13 year at Harvard?", "gold": ["$38,000"], "gold_chunk": "p0008", "split": "train"}
+{"id": "qa0075", "input": "What type of regime ruled over Sudan for many years?", "gold": ["Islamist"], "gold_chunk": "p0006", "split": "train"}
+{"id": "qa0076", "input": "What NASA astronaut is also a university alumni member?", "gold": ["John M. Grunsfeld"], "gold_chunk": "p0031", "split": "train"}
+{"id": "qa0077", "input": "What properties are analyzed with a conoscopic lens by petrologists?", "gold": ["birefringence, pleochroism, twinning, and interference", "birefringence, pleochroism, twinning, and interference properties"], "gold_chunk": "p0151", "split": "test"}
+{"id": "qa0078", "input": "Downtown Santa Monica and Downtown Glendale are a part of which area?", "gold": ["Los Angeles Area", "major business", "the Los Angeles Area"], "gold_chunk": "p0077", "split": "train"}
+{"id": "qa0079", "input": "What territory was ceded to Britain?", "gold": ["France", "east of the Mississippi", "territory east of the Mississippi", "territory east of the Mississippi to Great Britain"], "gold_chunk": "p0090", "split": "train"}
+{"id": "qa0080", "input": "Who took up the path of violence?", "gold": ["Egyptian Islamic Jihad", "Egyptian Islamic Jihad organization", "the Egyptian Islamic Jihad organization"], "gold_chunk": "p0233", "split": "test"}
+{"id": "qa0081", "input": "Which three famous British potters are represented the the V&A ceramics collection?", "gold": ["Josiah Wedgwood, William De Morgan and Bernard Leach"], "gold_chunk": "p0026", "split": "train"}
+{"id": "qa0082", "input": "Downtown Burbank is an example of what kind of district?", "gold": ["business", "major business", "major business districts"], "gold_chunk": "p0077", "split": "train"}
+{"id": "qa0083", "input": "When did Victoria enact its constitution?", "gold": ["1975"], "gold_chunk": "p0248", "split": "test"}
+{"id": "qa0084", "input": "How much did Saudi Arabia spend on spreading Wahhabism?", "gold": ["100 billion dollars", "over 100 billion dollars"], "gold_chunk": "p0035", "split": "train"}
+{"id": "qa0085", "input": "In what types of organisms did the adaptive immune system first evolve?", "gold": ["early vertebrates", "vertebrates"], "gold_chunk": "p0221", "split": "test"}
+{"id": "qa0086", "input": "Who did the BBC work with to reconstruct some of The Invasion episodes?", "gold": ["Cosgrove Hall"], "gold_chunk": "p0042", "split": "train"}
+{"id": "qa0087", "input": "Leonard Goldenson announced a merger proposal with what company in December 1965?", "gold": ["ITT"], "gold_chunk": "p0088", "split": "train"}
+{"id": "qa0088", "input": "Which sitcom ended its broadcast run for ABC in 1983?", "gold": ["Laverne & Shirley"], "gold_chunk": "p0062", "split": "train"}
+{"id": "qa0089", "input": "What force acts on an object suspended on a spring scale in addition to gravity?", "gold": ["spring reaction", "spring reaction force", "the force of gravity"], "gold_chunk": "p0212", "split": "test"}
+{"id": "qa0090", "input": "In which year did Benjamin Lamme achieve success making the motor more efficient?", "gold": ["1893"], "gold_chunk": "p0191", "split": "test"}
+{"id": "qa0091", "input": "The \"50\" given to the Super Bowl winner is plated with how many karats of gold?", "gold": ["18"], "gold_chunk": "p0014", "split": "train"}
+{"id": "qa0092", "input": "What does high levels of inequality do for economic growth in richer countries?", "gold": ["encourage", "encourage growth"], "gold_chunk": "p0169", "split": "test"}
+{"id": "qa0093", "input": "The papers of which famous English writer of children's books such as The Tale of Peter Rabbit are collected in the museum?", "gold": ["Beatrix Potter"], "gold_chunk": "p0034", "split": "train"}
+{"id": "qa0094", "input": "Where is Peridinin found?", "gold": ["chloroplasts", "peridinin-type chloroplast"], "gold_chunk": "p0119", "split": "val"}
+{"id": "qa0095", "input": "The presence of who is highly likely even in small projects?", "gold": ["mortgage banker", "the mortgage banker"], "gold_chunk": "p0227", "split": "test"}
+{"id": "qa0096", "input": "Which Mongol leader was most opposed to Jochi as Genghis Khan's successor?", "gold": ["Chagatai"], "gold_chunk": "p0133", "split": "val"}
+{"id": "qa0097", "input": "What first opened in 1837?", "gold": ["the Theatre Royal"], "gold_chunk": "p0229", "split": "test"}
+{"id": "qa0098", "input": "Who spoke to Luther about his books on behalf of the Empire?", "gold": ["Eck", "Johann Eck"], "gold_chunk": "p0094", "split": "train"}
+{"id": "qa0099", "input": "What has been the result of this publicity?", "gold": ["increased scrutiny", "increased scrutiny on teacher misconduct"], "gold_chunk": "p0012", "split": "train"}
+{"id": "qa0100", "input": "What was the civil disobedience performed at the test site?", "gold": ["13 of the protesters attempted to enter the test site", "attempted to enter the test site", "protest", "protesters attempted to enter the test site", "tempted to enter the test site"], "gold_chunk": "p0145", "split": "val"}
+{"id": "qa0101", "input": "How far apart are some of the neighborhood's features?", "gold": ["all within a few hundred feet of each other", "few hundred feet", "within a few hundred feet of each other"], "gold_chunk": "p0083", "split": "train"}
+{"id": "qa0102", "input": "What was the name for the imaging campaign ABC began in 2007?", "gold": ["\"Start Here\"", "Start Here"], "gold_chunk": "p0198", "split": "test"}
+{"id": "qa0103", "input": "What is another word for diatom?", "gold": ["heterokontophyte"], "gold_chunk": "p0104", "split": "val"}
+{"id": "qa0104", "input": "In 1940, what percentage of the population in Fresno was Asian?", "gold": ["2.7%"], "gold_chunk": "p0016", "split": "train"}
+{"id": "qa0105", "input": "Plant cells respond to the molecules associated with pathogens known as what?", "gold": ["Pathogen-associated molecular patterns", "Pathogen-associated molecular patterns or PAMPs"], "gold_chunk": "p0193", "split": "test"}
+{"id": "qa0106", "input": "How many housing units were there in 2000?", "gold": ["149,025"], "gold_chunk": "p0076", "split": "train"}
+{"id": "qa0107", "input": "Where was the Gate of King Hugo?", "gold": ["Tours"], "gold_chunk": "p0056", "split": "train"}
+{"id": "qa0108", "input": "What is the total cost of attendance in 2012-13?", "gold": ["$57,000"], "gold_chunk": "p0008", "split": "train"}
+{"id": "qa0109", "input": "How many teachers were found to have felt occupational stress in a 2000 study?", "gold": ["42%"], "gold_chunk": "p0116", "split": "val"}
+{"id": "qa0110", "input": "Who has released official reconstructions of Doctor Who episodes?", "gold": ["BBC", "the BBC"], "gold_chunk": "p0042", "split": "train"}
+{"id": "qa0111", "input": "What is the name for a problem that meets Ladner's assertion?", "gold": ["NP-intermediate", "NP-intermediate problems"], "gold_chunk": "p0024", "split": "train"}
+{"id": "qa0112", "input": "How do ctenophores control buoyancy?", "gold": ["It is uncertain", "osmotic pressure", "rely on osmotic pressure"], "gold_chunk": "p0052", "split": "train"}
+{"id": "qa0113", "input": "What two fields of theoretical computer science closely mirror computational complexity theory?", "gold": ["analysis of algorithms and computability theory"], "gold_chunk": "p0202", "split": "test"}
+{"id": "qa0114", "input": "Who was Edward the Confessor's half-brother?", "gold": ["Harthacnut"], "gold_chunk": "p0045", "split": "train"}
+{"id": "qa0115", "input": "How much does a Probationer earn, initially?", "gold": ["20,427", "£20,427"], "gold_chunk": "p0057", "split": "train"}
+{"id": "qa0116", "input": "Where do cacti have chloroplasts?", "gold": ["in the stems", "stems"], "gold_chunk": "p0208", "split": "test"}
+{"id": "qa0117", "input": "How did the revocation restrict Huguenot travel?", "gold": ["prohibited emigration"], "gold_chunk": "p0184", "split": "test"}
+{"id": "qa0118", "input": "Jellyfish ans sea anemones belong to what phylum?", "gold": ["Ctenophores", "cnidarians"], "gold_chunk": "p0195", "split": "test"}
+{"id": "qa0119", "input": "A multi-tape Turing machine requires what type of time for a solution?", "gold": ["linear", "linear time"], "gold_chunk": "p0210", "split": "test"}
+{"id": "qa0120", "input": "Where was the 2000 study conducted?", "gold": ["UK"], "gold_chunk": "p0116", "split": "val"}
+{"id": "qa0121", "input": "What countries is corporal punishment still a normal practice?", "gold": ["Asian, African and Caribbean", "some Asian, African and Caribbean countries"], "gold_chunk": "p0177", "split": "test"}
+{"id": "qa0122", "input": "What were Tyneside flats built as?", "gold": ["terraces"], "gold_chunk": "p0015", "split": "train"}
+{"id": "qa0123", "input": "What was the only comedy to earn a second season for the 2010-11 schedule?", "gold": ["Happy Endings"], "gold_chunk": "p0037", "split": "train"}
+{"id": "qa0124", "input": "Other than many sunny days, what characteristic is typical for the climate in souther California?", "gold": ["infrequent rain"], "gold_chunk": "p0131", "split": "val"}
+{"id": "qa0125", "input": "What is the largest independent library outside of London?", "gold": ["The Literary and Philosophical Society of Newcastle", "The Literary and Philosophical Society of Newcastle upon Tyne"], "gold_chunk": "p0218", "split": "test"}
+{"id": "qa0126", "input": "What type of homes is Fresno known for?", "gold": ["early twentieth century", "early twentieth century homes"], "gold_chunk": "p0123", "split": "val"}
+{"id": "qa0127", "input": "What magnetic and electric force acts on a charge?", "gold": ["electromagnetic", "unified electromagnetic", "unified electromagnetic force"], "gold_chunk": "p0215", "split": "test"}
+{"id": "qa0128", "input": "What molecules act as defense signals?", "gold": ["reactive oxygen species", "salicylic acid, jasmonic acid, nitric oxide and reactive oxygen species"], "gold_chunk": "p0073", "split": "train"}
+{"id": "qa0129", "input": "How many barrels of oil is it estimated Kenya has?", "gold": ["10 billion", "around 10 billion barrels."], "gold_chunk": "p0081", "split": "train"}
+{"id": "qa0130", "input": "What did some of the Islamist groups supported by the West later become to be seen as?", "gold": ["dangerous enemies"], "gold_chunk": "p0020", "split": "train"}
+{"id": "qa0131", "input": "Who oversees a Pharmacy Technician in the UK?", "gold": ["other senior pharmacy technicians", "senior pharmacy technicians"], "gold_chunk": "p0040", "split": "train"}
+{"id": "qa0132", "input": "What was the cartel of Newcastle burgesses known as?", "gold": ["the Hostmen"], "gold_chunk": "p0206", "split": "test"}
+{"id": "qa0133", "input": "What is DECnet", "gold": ["a suite of network protocols created by Digital Equipment Corporation", "suite of network protocols created by Digital Equipment Corporation"], "gold_chunk": "p0164", "split": "test"}
+{"id": "qa0134", "input": "What did Tesla accidentally cause?", "gold": ["a power outage", "power outage"], "gold_chunk": "p0190", "split": "test"}
+{"id": "qa0135", "input": "By what other name was the Gate known?", "gold": ["Huguon"], "gold_chunk": "p0056", "split": "train"}
+{"id": "qa0136", "input": "How large are Chloroplast ribosomes?", "gold": ["17 nm", "around 17 nm"], "gold_chunk": "p0047", "split": "train"}
+{"id": "qa0137", "input": "What suffered considerably for Warsaw when it had an Eastern Bloc economy?", "gold": ["infrastructure"], "gold_chunk": "p0013", "split": "train"}
+{"id": "qa0138", "input": "In which Middle Eastern country is Genghis Khan's title a popular name for male children?", "gold": ["Turkey", "Turkey,"], "gold_chunk": "p0142", "split": "val"}
+{"id": "qa0139", "input": "Who does BSkyB have an operating license from?", "gold": ["Ofcom"], "gold_chunk": "p0161", "split": "test"}
+{"id": "qa0140", "input": "What drove residents to quieter suburban housing?", "gold": ["The construction of highways", "construction of highways", "highways"], "gold_chunk": "p0059", "split": "train"}
+{"id": "qa0141", "input": "How many teams did Los Angeles used to have?", "gold": ["two"], "gold_chunk": "p0241", "split": "test"}
+{"id": "qa0142", "input": "What type of medicine did otachi focus on?", "gold": ["herbal", "herbal remedies"], "gold_chunk": "p0179", "split": "test"}
+{"id": "qa0143", "input": "What equates to a squared integer according to polynomial time reduction?", "gold": ["multiplying two integers"], "gold_chunk": "p0065", "split": "train"}
+{"id": "qa0144", "input": "What are the only states where ABC doesn't have a licensed affiliate?", "gold": ["New Jersey, Rhode Island and Delaware"], "gold_chunk": "p0011", "split": "train"}
+{"id": "qa0145", "input": "What is the hypersensitive response of a plant immune system?", "gold": ["infected cells seal themselves off and undergo programmed cell death", "programmed cell death"], "gold_chunk": "p0217", "split": "test"}
+{"id": "qa0146", "input": "What can scales and spring balances measure between two forces by using static equilibrium?", "gold": ["force of gravity", "forces", "static equilibrium"], "gold_chunk": "p0212", "split": "test"}
+{"id": "qa0147", "input": "What Nobel Memorial Prize in Economic Sciences winner is also a university alumni member?", "gold": ["Milton Friedman"], "gold_chunk": "p0163", "split": "test"}
+{"id": "qa0148", "input": "What percentage of money raised by the Host Committee will be used for charitable causes?", "gold": ["25", "25 percent"], "gold_chunk": "p0101", "split": "val"}
+{"id": "qa0149", "input": "What does Mark U. Edwards claim as a possible cause of Luther's antisemitism?", "gold": ["a declining state of mind", "declining state of mind", "health deteriorated"], "gold_chunk": "p0112", "split": "val"}
+{"id": "qa0150", "input": "From what country did the first person in space come from?", "gold": ["Soviet", "Soviet Union"], "gold_chunk": "p0155", "split": "test"}
+{"id": "qa0151", "input": "What do petrologists use electron microprobes in the laboratory for?", "gold": ["identifying rocks"], "gold_chunk": "p0151", "split": "test"}
+{"id": "qa0152", "input": "What is the effect on humans of oxygen?", "gold": ["a supposed mild euphoric", "euphoric", "mild euphoric"], "gold_chunk": "p0235", "split": "test"}
+{"id": "qa0153", "input": "What injury did Thomas Davis suffer in the NFC Championship?", "gold": ["a broken arm", "broken arm"], "gold_chunk": "p0141", "split": "val"}
+{"id": "qa0154", "input": "How many lines does the commuter rail system have?", "gold": ["seven"], "gold_chunk": "p0113", "split": "val"}
+{"id": "qa0155", "input": "What years did Doctor Who win five consecutive awards?", "gold": ["2005–2010"], "gold_chunk": "p0111", "split": "val"}
+{"id": "qa0156", "input": "How long did Project Apollo run?", "gold": ["1961 to 1972", "Apollo ran from 1961 to 1972"], "gold_chunk": "p0176", "split": "test"}
+{"id": "qa0157", "input": "What type of theater do the neighborhoods feature?", "gold": ["live", "live theater"], "gold_chunk": "p0083", "split": "train"}
+{"id": "qa0158", "input": "When did the General Sejm make Warsaw it's permanent seat?", "gold": ["1569"], "gold_chunk": "p0214", "split": "test"}
+{"id": "qa0159", "input": "Who did the attacks resonate most with?", "gold": ["Muslims", "conservative Muslims"], "gold_chunk": "p0154", "split": "test"}
+{"id": "qa0160", "input": "Who were the secondary companions of the Ninth and Tenth Doctors?", "gold": ["Mickey Smith (Noel Clarke) and Jack Harkness (John Barrowman)"], "gold_chunk": "p0240", "split": "test"}
+{"id": "qa0161", "input": "How many tiers are in the Australian form of learning?", "gold": ["three"], "gold_chunk": "p0223", "split": "test"}
+{"id": "qa0162", "input": "What did Tesla establish following his Colorado experiments?", "gold": ["Wardenclyffe"], "gold_chunk": "p0167", "split": "test"}
+{"id": "qa0163", "input": "What year did Doctor Who finally return to television?", "gold": ["2005"], "gold_chunk": "p0220", "split": "test"}
+{"id": "qa0164", "input": "Why were Johann Esch and Heinrich Voes executed by the Catholic Church?", "gold": ["Lutheran views", "Lutheran views,", "for Lutheran views"], "gold_chunk": "p0121", "split": "val"}
+{"id": "qa0165", "input": "What Apollo mission was the sixth moon landing?", "gold": ["Apollo 17"], "gold_chunk": "p0216", "split": "test"}
+{"id": "qa0166", "input": "When did the Ottoman Empire fall?", "gold": ["1923"], "gold_chunk": "p0120", "split": "val"}
+{"id": "qa0167", "input": "What group has no feeding appendages?", "gold": ["Beroida", "The Beroida"], "gold_chunk": "p0115", "split": "val"}
+{"id": "qa0168", "input": "The term Annual Conference is often used to refer to what?", "gold": ["geographical area it covers as well as the frequency of meeting", "geographical area it covers as well as the frequency of meeting. Clergy are members of their Annual Conference rather than of any local congregation,", "the geographical area it covers"], "gold_chunk": "p0234", "split": "test"}
+{"id": "qa0169", "input": "What is the origin of clinical pharmacy?", "gold": ["inside hospitals and clinics", "the clinical pharmacy movement initially began inside hospitals and clinics"], "gold_chunk": "p0051", "split": "train"}
+{"id": "qa0170", "input": "Gosforth and Byker are the largest shopping areas of what type?", "gold": ["suburban", "the largest suburban shopping areas"], "gold_chunk": "p0003", "split": "train"}
+{"id": "qa0171", "input": "What is terra preta called?", "gold": ["black earth"], "gold_chunk": "p0007", "split": "train"}
+{"id": "qa0172", "input": "What event took away his ability of speech?", "gold": ["apoplectic stroke"], "gold_chunk": "p0085", "split": "train"}
+{"id": "qa0173", "input": "The paternity of which of Genghis Khan's sons was disputed?", "gold": ["Jochi"], "gold_chunk": "p0133", "split": "val"}
+{"id": "qa0174", "input": "When was the current parliament of Scotland convened?", "gold": ["1998", "Following a referendum in 1997"], "gold_chunk": "p0200", "split": "test"}
+{"id": "qa0175", "input": "What is the lower canal regulation of the Rhine?", "gold": ["Fußach"], "gold_chunk": "p0185", "split": "test"}
+{"id": "qa0176", "input": "What is an alternate way to make starch?", "gold": ["glucose monomers", "glucose monomers in the chloroplast", "glucose monomers in the chloroplast can be linked together"], "gold_chunk": "p0105", "split": "val"}
+{"id": "qa0177", "input": "What could someone be investigated for?", "gold": ["allegations of professional misconduct", "professional misconduct"], "gold_chunk": "p0171", "split": "test"}
+{"id": "qa0178", "input": "What political response was convening in June/July 1754?", "gold": ["Albany Congress", "the opening of hostilities"], "gold_chunk": "p0050", "split": "train"}
+{"id": "qa0179", "input": "Who voted on the venue for Super Bowl 50?", "gold": ["NFL owners"], "gold_chunk": "p0058", "split": "train"}
+{"id": "qa0180", "input": "Beroida are known by what other name?", "gold": ["Nuda"], "gold_chunk": "p0115", "split": "val"}
+{"id": "qa0181", "input": "Since 2005, what is the gender of Doctor Who's primary traveling companion?", "gold": ["female"], "gold_chunk": "p0240", "split": "test"}
+{"id": "qa0182", "input": "Which part of China had people ranked lower in the class system?", "gold": ["Southern", "Southern Chinese", "southern"], "gold_chunk": "p0196", "split": "test"}
+{"id": "qa0183", "input": "When did the Egyptian Islamic Jihad assassinate Anwar Sadat?", "gold": ["1981"], "gold_chunk": "p0233", "split": "test"}
+{"id": "qa0184", "input": "What chemical element was the cause of the Apollo 1 disastrous outcome?", "gold": ["pure O"], "gold_chunk": "p0186", "split": "test"}
+{"id": "qa0185", "input": "When did Luther appeared before the Diet of Worms?", "gold": ["1521", "18 April 1521"], "gold_chunk": "p0054", "split": "train"}
+{"id": "qa0186", "input": "How many electorates does the State of Victoria have?", "gold": ["eight"], "gold_chunk": "p0069", "split": "train"}
+{"id": "qa0187", "input": "What techniques can be used to determine paleotopography?", "gold": ["Thermochemical", "Thermochemical techniques"], "gold_chunk": "p0138", "split": "val"}
+{"id": "qa0188", "input": "Who runs a service out of Newcastle's International Ferry Terminal?", "gold": ["DFDS Seaways", "Danish DFDS Seaways"], "gold_chunk": "p0079", "split": "train"}
+{"id": "qa0189", "input": "Who were two of the founders of the United Methodist Church?", "gold": ["John Wesley and Charles Wesley"], "gold_chunk": "p0068", "split": "train"}
+{"id": "qa0190", "input": "Who gave Tesla's eulogy?", "gold": ["Fiorello La Guardia", "New York City mayor Fiorello La Guardia"], "gold_chunk": "p0074", "split": "train"}
+{"id": "qa0191", "input": "What festival takes place in April in Newcastle?", "gold": ["The Newcastle Beer Festival"], "gold_chunk": "p0009", "split": "train"}
+{"id": "qa0192", "input": "When was Luther's last sermon?", "gold": ["15 February 1546"], "gold_chunk": "p0201", "split": "test"}
+{"id": "qa0193", "input": "What is the name of the organization in charge of running the clubs at the university?", "gold": ["Recognized Student Organizations", "Recognized Student Organizations (RSOs)"], "gold_chunk": "p0028", "split": "train"}
+{"id": "qa0194", "input": "What is the scientific designation of oxygen?", "gold": ["O2"], "gold_chunk": "p0134", "split": "val"}
+{"id": "qa0195", "input": "What ethnic neighborhood in Fresno had primarily Japanese residents in 1940?", "gold": ["Chinatown"], "gold_chunk": "p0016", "split": "train"}
+{"id": "qa0196", "input": "What ABC division handles domestic television distribution?", "gold": ["Disney–ABC Domestic Television"], "gold_chunk": "p0136", "split": "val"}
+{"id": "qa0197", "input": "Who was in charge of the papal army in the War of Barbastro?", "gold": ["William of Montreuil"], "gold_chunk": "p0126", "split": "val"}
+{"id": "qa0198", "input": "What is a reason for the movement to legalize importing medicines from other countries?", "gold": ["in order to reduce consumer costs", "reduce consumer costs", "to reduce consumer costs"], "gold_chunk": "p0124", "split": "val"}
+{"id": "qa0199", "input": "On which date was Genghis Khan's palace rediscovered by archeaologists?", "gold": ["October 6, 2004"], "gold_chunk": "p0072", "split": "train"}
+{"id": "qa0200", "input": "What was part of the aftermath of the elections in 2007?", "gold": ["violence", "violence that subsequently engulfed the country"], "gold_chunk": "p0107", "split": "val"}
+{"id": "qa0201", "input": "What kind of territories are being destroyed by ecocide in the Amazon?", "gold": ["indigenous", "indigenous territories"], "gold_chunk": "p0049", "split": "train"}
+{"id": "qa0202", "input": "Graham Gano kicked a field goal of how many yards?", "gold": ["39"], "gold_chunk": "p0158", "split": "test"}
+{"id": "qa0203", "input": "What is a common practice in official corporal punishment?", "gold": ["caning"], "gold_chunk": "p0177", "split": "test"}
+{"id": "qa0204", "input": "Acessing the Amazon rainforest was restricted before what era?", "gold": ["1960s", "early 1960s", "the early 1960s"], "gold_chunk": "p0032", "split": "train"}
+{"id": "qa0205", "input": "The Rhine and what other river were accepted as the Germanic frontier?", "gold": ["Danube", "upper Danube"], "gold_chunk": "p0108", "split": "val"}
+{"id": "qa0206", "input": "How many large public parks does Fresno have?", "gold": ["three"], "gold_chunk": "p0018", "split": "train"}
+{"id": "qa0207", "input": "What was the first true engine that was commercially successful?", "gold": ["atmospheric engine", "the atmospheric engine"], "gold_chunk": "p0043", "split": "train"}
+{"id": "qa0208", "input": "What is the foundation for separation results within complexity classes?", "gold": ["The time and space hierarchy theorems", "time and space hierarchy theorems"], "gold_chunk": "p0125", "split": "val"}
+{"id": "qa0209", "input": "What began in 1527 when Luther introdued the new order of worship?", "gold": ["Electorate of Saxony", "visitation of the Electorate", "visitation of the Electorate of Saxony,"], "gold_chunk": "p0093", "split": "train"}
+{"id": "qa0210", "input": "What stipend do students enrolled in priority courses receive?", "gold": ["Tuition Fee Supplement"], "gold_chunk": "p0197", "split": "test"}
+{"id": "qa0211", "input": "When did the DFDS ferry service to Sweden case operation?", "gold": ["end of October 2006", "the end of October 2006"], "gold_chunk": "p0079", "split": "train"}
+{"id": "qa0212", "input": "Where were Luther's hymns included?", "gold": ["early Lutheran hymnals", "hymnals"], "gold_chunk": "p0092", "split": "train"}
+{"id": "qa0213", "input": "What component of water is more soluble than nitrogen?", "gold": ["Oxygen"], "gold_chunk": "p0127", "split": "val"}
+{"id": "qa0214", "input": "What is the name of one type of computing method that is used to find prime numbers?", "gold": ["distributed", "distributed computing"], "gold_chunk": "p0022", "split": "train"}
+{"id": "qa0215", "input": "In what type of molecules are oxygen found?", "gold": ["almost all biomolecules that are important to (or generated by) life", "biomolecules"], "gold_chunk": "p0110", "split": "val"}
+{"id": "qa0216", "input": "What kind of water body is rumored to be obscuring Genghis Khan's burial site?", "gold": ["a river", "river"], "gold_chunk": "p0072", "split": "train"}
+{"id": "qa0217", "input": "What are the two symbols that signify pharmacy in English-speaking countries?", "gold": ["mortar and pestle and the ℞ (recipere) character", "the mortar and pestle and the ℞ (recipere) character"], "gold_chunk": "p0033", "split": "train"}
+{"id": "qa0218", "input": "Mohammad Iqbal was what type of father to the State of Pakistan?", "gold": ["ideological"], "gold_chunk": "p0140", "split": "val"}
+{"id": "qa0219", "input": "On what day was Super Bowl Opening Night held?", "gold": ["February 1, 2016", "Monday"], "gold_chunk": "p0046", "split": "train"}
+{"id": "qa0220", "input": "Who are likely participants in creating an overall plan for the financial management of the building construction project?", "gold": ["Mortgage bankers, accountants, and cost engineers"], "gold_chunk": "p0227", "split": "test"}
+{"id": "qa0221", "input": "When did photosynthetic organisms evolve on Earth?", "gold": ["3.5 billion years ago", "about 3.5 billion years ago"], "gold_chunk": "p0204", "split": "test"}
+{"id": "qa0222", "input": "What program helped develop space travel techniques that Project Apollo used?", "gold": ["Gemini", "Gemini program"], "gold_chunk": "p0176", "split": "test"}
+{"id": "qa0223", "input": "When was the Russian Policy \"Indigenization\" defunded?", "gold": ["1932"], "gold_chunk": "p0199", "split": "test"}
+{"id": "qa0224", "input": "When did the ban on cigarette advertising take effect for television networks?", "gold": ["January 2, 1971"], "gold_chunk": "p0242", "split": "test"}
+{"id": "qa0225", "input": "how many permanent objects are located there?", "gold": ["4.5 million", "a permanent collection of over 4.5 million objects.", "over 4.5 million", "over 4.5 million objects"], "gold_chunk": "p0160", "split": "test"}
+{"id": "qa0226", "input": "About what weather feature do paleoclimatologists want information ?", "gold": ["climate", "temperatures", "what the climate was like millions of years ago"], "gold_chunk": "p0232", "split": "test"}
+{"id": "qa0227", "input": "What was the goal of congress?", "gold": ["formalize a unified front in trade and negotiations with various Indians", "formalize a unified front in trade and negotiations with various Indians, since allegiance of the various tribes and nations was seen to be pivotal", "to formalize a unified front in trade and negotiations with various Indians", "unified front in trade and negotiations with various Indians"], "gold_chunk": "p0050", "split": "train"}
+{"id": "qa0228", "input": "Juvenile and adult beroe lack what?", "gold": ["tentacles and tentacle sheaths"], "gold_chunk": "p0089", "split": "train"}
+{"id": "qa0229", "input": "What is responsible for constraining P according to the time hierarchy theorem?", "gold": ["EXPTIME"], "gold_chunk": "p0125", "split": "val"}
+{"id": "qa0230", "input": "The UMC understands itself to be part of what church?", "gold": ["holy catholic (or universal) church", "the holy catholic (or universal) church"], "gold_chunk": "p0226", "split": "test"}
+{"id": "qa0231", "input": "What was the pedestrian mall renamed?", "gold": ["Fulton Mall"], "gold_chunk": "p0150", "split": "test"}
+{"id": "qa0232", "input": "What is another name to describe the science of teaching?", "gold": ["formal education", "pedagogy"], "gold_chunk": "p0102", "split": "val"}
+{"id": "qa0233", "input": "What was the nickname given to the team Samuel Phillips was appointed to?", "gold": ["\"tiger team\"", "tiger", "tiger team"], "gold_chunk": "p0246", "split": "test"}
+{"id": "qa0234", "input": "What is the start of the salary year?", "gold": ["April 2008"], "gold_chunk": "p0057", "split": "train"}
+{"id": "qa0235", "input": "Where does Kenya have deposits of oil?", "gold": ["Turkana", "in Turkana"], "gold_chunk": "p0081", "split": "train"}
+{"id": "qa0236", "input": "In how many countries did Tesla hold patents?", "gold": ["26"], "gold_chunk": "p0156", "split": "test"}
+{"id": "qa0237", "input": "Who granted Newcastle a new charter in 1589?", "gold": ["Elizabeth"], "gold_chunk": "p0098", "split": "train"}
+{"id": "qa0238", "input": "When was St. John's Cathedral constructed?", "gold": ["14th century"], "gold_chunk": "p0237", "split": "test"}
+{"id": "qa0239", "input": "When might starch grains become overly large?", "gold": ["Under conditions such as high atmospheric CO2 concentrations", "Under conditions such as high atmospheric CO2 concentrations,", "high atmospheric CO2 concentrations"], "gold_chunk": "p0105", "split": "val"}
+{"id": "qa0240", "input": "What series featured Doctors from the revised version of Doctor Who?", "gold": ["Destiny of the Doctor", "The 2013 series"], "gold_chunk": "p0238", "split": "test"}
+{"id": "qa0241", "input": "What did Wiesner shout out in front of the press during a presentation by von Braun?", "gold": ["\"No, that's no good", "\"No, that's no good\"", "No, that's no good"], "gold_chunk": "p0224", "split": "test"}
+{"id": "qa0242", "input": "Who created ABC's Wide World of Sports?", "gold": ["Edgar Scherick"], "gold_chunk": "p0168", "split": "test"}
+{"id": "qa0243", "input": "How many CDs does Newcastle's library have?", "gold": ["8000"], "gold_chunk": "p0218", "split": "test"}
+{"id": "qa0244", "input": "When was the St. Bartholomew's Day Massacre?", "gold": ["24 August – 3 October 1572"], "gold_chunk": "p0182", "split": "test"}
+{"id": "qa0245", "input": "______ In both liquid and gas form can fastly result in an exlposion.", "gold": ["oxygen"], "gold_chunk": "p0186", "split": "test"}
+{"id": "qa0246", "input": "What did a 1530 royal act restrict shipments of?", "gold": ["coal"], "gold_chunk": "p0206", "split": "test"}
+{"id": "qa0247", "input": "What does high levels of inequality do to growth in poor countries?", "gold": ["reduce", "reduce growth"], "gold_chunk": "p0169", "split": "test"}
+{"id": "qa0248", "input": "Who did Warsaw serve as the seat for in 1529?", "gold": ["General Sejm"], "gold_chunk": "p0214", "split": "test"}
+{"id": "qa0249", "input": "How did the Kikuyu people live?", "gold": ["as itinerant farmers", "itinerant farmers"], "gold_chunk": "p0166", "split": "test"}

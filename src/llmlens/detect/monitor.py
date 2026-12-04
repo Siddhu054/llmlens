@@ -27,6 +27,7 @@ class Monitor:
         self.det: dict[tuple[str, str], Any] = {}
         self.emb = embedder or get_embedder()
         self.drift: dict[str, DriftDetector] = {}
+        self.streak: dict[tuple[str, str], int] = defaultdict(int)
 
     def _detector(self, rule: dict[str, Any], app: str) -> Any:
         key = (rule["name"], app)
@@ -53,7 +54,8 @@ class Monitor:
             out[k] = (m[k], len(ok))
         scores: dict[str, list[float]] = defaultdict(list)
         for s in online_quality(self.store, frm, to, app):
-            scores[s.evaluator].append(s.score)
+            if s.evaluator != "quality" or s.rationale == "random":  # targeted samples would bias the trend
+                scores[s.evaluator].append(s.score)
         for name, metric in (("quality", "quality"), ("schema", "schema_failure_rate")):
             if v := scores.get(name):
                 mean = sum(v) / len(v)
@@ -61,7 +63,7 @@ class Monitor:
         if app in retr:
             out["retrieval_score"] = (sum(retr[app]) / len(retr[app]), len(retr[app]))
         dd = self.drift.setdefault(app, DriftDetector(self.emb))
-        qs = [q for c in calls if c.span_id in spans and (q := extract(spans[c.span_id].attrs)[1])]
+        qs = [q for c in ok if c.span_id in spans and (q := extract(spans[c.span_id].attrs)[1])]
         if r := dd.add(qs):
             out["drift"] = (r["score"], dd.window)
         return out
@@ -89,7 +91,9 @@ class Monitor:
                 if n < rule.get("min_samples", 1):
                     continue
                 if rule["kind"] == "threshold":
-                    v = Verdict(val > rule["above"], val, rule["above"], detail=f"{val:.2f} > {rule['above']}")
+                    k = (rule["name"], app)
+                    self.streak[k] = self.streak[k] + 1 if val > rule["above"] else 0
+                    v = Verdict(self.streak[k] >= rule.get("confirm", 1), val, rule["above"], detail=f"{val:.2f} > {rule['above']}")
                 else:
                     v = self._detector(rule, app).update(val)
                 if v.alert:
