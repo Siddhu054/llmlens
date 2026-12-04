@@ -121,7 +121,9 @@ cp .env.example .env      # mock models by default; set MODEL_* and provider key
 make up                   # gateway :8000, API :8001, apps :8002, dashboard :8080, MLflow :5000
 ```
 
-Without Docker (what was actually used to build this):
+Docker settings go in their own env file (your `.env` can stay on laptop settings): `LLMLENS_ENV_FILE=.env.docker docker compose up -d --build`. Copy `.env.example` to `.env.docker` first and change `ADMIN_API_KEY`.
+
+Without Docker (what was used to build this):
 
 ```bash
 python -m venv .venv && . .venv/bin/activate      # Windows: .venv\Scripts\activate
@@ -144,7 +146,7 @@ Reproduce: `make bench` (replays the committed recordings), `make eval-smoke`, `
 
 ## Limitations and residual risks
 
-- **Not run on the build machine:** Docker Compose, GitHub Actions, the RediSearch vector index, hosted providers. See [DECISIONS.md](docs/DECISIONS.md).
+- **Tested after the build:** `docker compose up` with mock models (all services, gateway → Redis Stack semantic cache → Postgres traces → dashboard through nginx), and the CI workflow on GitHub. **Never run:** hosted providers, the PR and nightly eval workflows. See [DECISIONS.md](docs/DECISIONS.md).
 - **No human labels yet.** Judge agreement is measured against constructed labels, so judge and RAGAS metrics do not gate.
 - The gate is built to avoid false failures; a real drop close to `max_regression` can pass on small samples.
 - Semantic-cache hits can be wrong. The measured false-hit rate is in the table; a stricter θ trades hits for safety.

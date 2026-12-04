@@ -50,3 +50,31 @@ def test_migrations_and_store_on_postgres(pg_url, monkeypatch):
     finally:
         monkeypatch.undo()
         get_settings.cache_clear()
+
+
+def test_concurrent_spans_of_one_trace_on_postgres(pg_url):
+    """An app and the gateway export spans of the same trace at once: none may be lost (found in Docker)."""
+    from concurrent.futures import ThreadPoolExecutor
+
+    from sqlalchemy import bindparam, text
+
+    from llmlens.ingest.models import Base
+
+    eng = make_engine(pg_url)
+    Base.metadata.create_all(eng)
+    st = SqlTraceStore(eng, "redacted")
+    traces = [f"{i:032x}" for i in range(1, 21)]
+
+    def send(k: int) -> int:  # 4 services per trace, one span each, a fresh app id per trace
+        t = traces[k // 4]
+        return st.write_spans([{"trace_id": t, "span_id": f"{k:016x}", "name": "s", "kind": "app", "start": 1.0 + k,
+                                "end": 2.0 + k, "app_id": f"race-{k // 4}", "attrs": {}}])
+
+    with ThreadPoolExecutor(8) as ex:
+        assert sum(ex.map(send, range(80))) == 80
+    q = "select count(*) from {} where trace_id in :t"
+    with eng.connect() as c:
+        n_spans, n_traces = (c.execute(text(q.format(tbl)).bindparams(bindparam("t", expanding=True)), {"t": traces}).scalar()
+                             for tbl in ("spans", "traces"))
+    assert (n_spans, n_traces) == (80, 20)
+    eng.dispose()

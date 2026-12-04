@@ -112,6 +112,38 @@ class MemoryVectorIndex:
         return len(self.ns.pop(ns, []))
 
 
+def _s(x: Any) -> str:
+    return x.decode() if isinstance(x, bytes) else str(x)
+
+
+def search_rows(res: Any) -> list[tuple[str, dict[str, str]]]:
+    """FT.SEARCH reply as (key, fields), for both reply formats.
+
+    RESP2: [total, key, [f, v, ...], key, ...] (no field lists with NOCONTENT).
+    RESP3 (newer clients and servers): {"total_results": n, "results": [{"id": key, "extra_attributes": {f: v}}]}.
+    """
+    if isinstance(res, dict):
+        m = {_s(k): v for k, v in res.items()}
+        out = []
+        for row in m.get("results") or []:
+            r = {_s(k): v for k, v in row.items()}
+            attrs = r.get("extra_attributes") or {}
+            out.append((_s(r["id"]), {_s(k): _s(v) for k, v in attrs.items()}))
+        return out
+    if not res or int(res[0]) == 0:
+        return []
+    items, out, i = list(res[1:]), [], 0
+    while i < len(items):
+        key, fields = _s(items[i]), {}
+        if i + 1 < len(items) and isinstance(items[i + 1], (list, tuple)):
+            f = items[i + 1]
+            fields = {_s(f[j]): _s(f[j + 1]) for j in range(0, len(f), 2)}
+            i += 1
+        out.append((key, fields))
+        i += 1
+    return out
+
+
 class RedisVectorIndex:
     """RediSearch HNSW index, namespaced by a TAG field. Requires Redis Stack."""
 
@@ -135,10 +167,10 @@ class RedisVectorIndex:
         res = await self.r.execute_command(
             "FT.SEARCH", self.name, f"(@ns:{{{ns}}})=>[KNN 1 @vec $v AS dist]", "PARAMS", "2", "v",
             vec.astype(np.float32).tobytes(), "RETURN", "3", "dist", "value", "label", "DIALECT", "2")
-        if not res or int(res[0]) == 0:
+        rows = search_rows(res)
+        if not rows:
             return None
-        f = res[2]
-        d = {f[i].decode(): f[i + 1].decode() for i in range(0, len(f), 2)}
+        d = rows[0][1]
         return 1.0 - float(d["dist"]), d["value"], d["label"]
 
     async def add(self, ns: str, vec: np.ndarray, value: str, label: str, ttl_s: int) -> None:
@@ -150,8 +182,8 @@ class RedisVectorIndex:
     async def clear(self, ns: str) -> int:
         await self._ensure()
         n = 0
-        while keys := (await self.r.execute_command(
-                "FT.SEARCH", self.name, f"@ns:{{{ns}}}", "NOCONTENT", "LIMIT", "0", "500"))[1:]:
+        while keys := [k for k, _ in search_rows(await self.r.execute_command(
+                "FT.SEARCH", self.name, f"@ns:{{{ns}}}", "NOCONTENT", "LIMIT", "0", "500"))]:
             n += int(await self.r.delete(*keys))
         return n
 

@@ -39,8 +39,24 @@ class SqlTraceStore:
         if create:
             Base.metadata.create_all(self.engine)
 
-    def write_spans(self, spans: list[dict[str, Any]]) -> int:
-        """Idempotent: a span id that already exists is skipped (exporter retries are safe)."""
+    def write_spans(self, spans: list[dict[str, Any]], attempts: int = 4) -> int:
+        """Idempotent: a span id that already exists is skipped (exporter retries are safe).
+
+        Services export spans of the same trace concurrently (an app and the gateway it calls), so two
+        transactions can both see no trace/app/span row and both insert it. The loser retries; on the
+        retry it sees the winner's rows and updates them instead.
+        """
+        from sqlalchemy.exc import IntegrityError
+
+        for i in range(attempts):
+            try:
+                return self._write_spans(spans)
+            except IntegrityError:
+                if i == attempts - 1:
+                    raise
+        return 0
+
+    def _write_spans(self, spans: list[dict[str, Any]]) -> int:
         uniq = {s["span_id"]: s for s in spans}
         with self.session.begin() as db:
             have = set(db.scalars(select(Span.span_id).where(Span.span_id.in_(list(uniq)))))

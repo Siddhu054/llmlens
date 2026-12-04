@@ -2,9 +2,11 @@ FROM python:3.12-slim
 WORKDIR /app
 ENV PYTHONUNBUFFERED=1 HF_HOME=/hf LLMLENS_ROOT=/app
 COPY pyproject.toml ./
-COPY src ./src
-RUN pip install --no-cache-dir torch --index-url https://download.pytorch.org/whl/cpu \
+# Dependencies first, with a placeholder package, so code changes do not reinstall them.
+RUN mkdir -p src/llmlens && touch src/llmlens/__init__.py \
+ && pip install --no-cache-dir torch --index-url https://download.pytorch.org/whl/cpu \
  && pip install --no-cache-dir -e ".[embeddings]"
+COPY src ./src
 COPY config ./config
 COPY prompts ./prompts
 COPY evals ./evals

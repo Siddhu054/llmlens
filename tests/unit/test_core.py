@@ -248,3 +248,15 @@ def test_keys_are_hashed():
 def test_hash_embedder_normalised():
     v = HashEmbedder().encode(["hello world", ""])
     assert np.linalg.norm(v[0]) == pytest.approx(1.0) and np.linalg.norm(v[1]) == 0
+
+
+def test_search_rows_resp2_and_resp3() -> None:
+    """RediSearch replies differ by protocol; both must parse the same (found only against real Redis Stack)."""
+    from llmlens.gateway.kv import search_rows
+
+    resp2 = [1, b"llmlens:sem:a", [b"dist", b"0.01", b"value", b"v", b"label", b"l"]]
+    resp3 = {b"total_results": 1, b"results": [{b"id": b"llmlens:sem:a", b"extra_attributes": {b"dist": b"0.01", b"value": b"v", b"label": b"l"}}]}
+    want = [("llmlens:sem:a", {"dist": "0.01", "value": "v", "label": "l"})]
+    assert search_rows(resp2) == want and search_rows(resp3) == want
+    assert search_rows([2, b"k1", b"k2"]) == [("k1", {}), ("k2", {})]  # NOCONTENT
+    assert search_rows([0]) == [] and search_rows({b"total_results": 0, b"results": []}) == []

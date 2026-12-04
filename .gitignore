@@ -19,3 +19,4 @@ bench/hf_cache/
 demo.db-*
 bench/*.log
 bench/runs/
+.env.docker

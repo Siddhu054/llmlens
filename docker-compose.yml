@@ -1,6 +1,6 @@
 x-app: &app
   build: .
-  env_file: .env
+  env_file: ${LLMLENS_ENV_FILE:-.env}
   restart: unless-stopped
   volumes: [hf:/hf]
   depends_on:
@@ -23,7 +23,7 @@ services:
     ports: ["127.0.0.1:5000:5000"]
   migrate:
     build: .
-    env_file: .env
+    env_file: ${LLMLENS_ENV_FILE:-.env}
     command: sh -c "llmlens db init && llmlens prompts sync"
     depends_on: {postgres: {condition: service_healthy}}
   gateway:
@@ -44,7 +44,7 @@ services:
   frontend:
     build: ./frontend
     ports: ["127.0.0.1:8080:80"]
-    environment: {ADMIN_API_KEY: "${ADMIN_API_KEY:-}"}
+    env_file: ${LLMLENS_ENV_FILE:-.env}   # nginx adds ADMIN_API_KEY to API calls, server side
     depends_on: [ingest-api]
   traffic-sim:
     <<: *app

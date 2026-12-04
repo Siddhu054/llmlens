@@ -1,12 +1,15 @@
 # Decisions and deviations from the spec
 
-## Environment constraints (build machine: Windows 11, 8 GB RAM, CUDA not available to PyTorch, no Docker, no `make`, no LLM API keys)
+## Environment constraints (build machine: Windows 11, 8 GB RAM, CUDA not available to PyTorch, Docker only after the build, no `make`, no LLM API keys)
 
 1. **Nothing in section 3 was replaced.** PostgreSQL, Redis Stack, MLflow, LiteLLM, RAGAS and the rest remain the deployment choices. For tests and laptop runs there are extra back-ends behind the same interfaces: SQLite for the store, and in-memory key-value and vector stores for Redis.
 2. **Verified vs. not verified.**
    - PostgreSQL: migrations, JSONB, ingestion and rollups are tested against a real embedded server (`pixeltable-pgserver`).
    - Redis key-value and the Lua token bucket: tested with `fakeredis`.
-   - **Not executed on the build machine:** the RediSearch vector index, `docker compose up`, the GitHub Actions workflows, and calls to hosted providers through LiteLLM.
+   - **Docker Compose** (tested after the build, mock models, `hash` embedder because Docker had 2 GB RAM): all services start, migrations apply, requests flow from the gateway through the Redis Stack semantic cache into Postgres, and the dashboard reads them through nginx. This run found two bugs that the in-memory test doubles could not:
+     the RediSearch reply arrives in RESP3 (map) form, which broke every semantic-cache lookup (the gateway failed open, so only logs showed it); the dashboard's admin key was never passed to nginx; and when an app and the gateway exported spans of one trace at the same moment, both inserted the trace row and the second batch was lost (a check-then-insert race SQLite never shows). All three are fixed with regression tests (both reply formats; 80 concurrent span writes on real PostgreSQL). After the fix, 60 concurrent app requests in Compose gave 60 complete traces and no errors. The Dockerfile now installs dependencies before copying the code, so a code change rebuilds in seconds instead of minutes.
+   - **GitHub Actions:** the CI workflow passes on GitHub. The PR and nightly eval workflows have not run yet.
+   - **Never executed:** calls to hosted providers through LiteLLM.
 3. **Real but small local models.** No API keys were available, so the benchmark runs quantized ONNX models on CPU (`LocalOnnxProvider`): Qwen2.5-0.5B-Instruct q4 (strong), SmolLM2-135M-Instruct int8 (cheap) and SmolLM2-360M-Instruct q4 (judge; a different family from the strong model but **the same family as the cheap one**). "Strong" is relative: absolute quality is far below hosted models.
 4. **Shadow prices.** Local models have no API price. `config/pricing.yaml` holds illustrative prices proportional to parameter count. Savings are therefore *relative to those prices*.
 5. **llama.cpp was considered and not used** (running the downloaded binary was not permitted). `transformers` on CPU was too slow.
