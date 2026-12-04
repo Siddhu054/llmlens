@@ -1,0 +1,18 @@
+strong: ${MODEL_STRONG}
+cheap: ${MODEL_CHEAP}
+mode: rules            # strong | cheap | rules | learned | cascade
+long_context_tokens: 3000
+rules:                 # first match wins; conditions are ANDed
+  - {name: long-context, min_tokens: 3000, use: strong}
+  - {name: premium-tier, tag: "tier:premium", use: strong}
+  - {name: triage, app: tickettriage, use: cheap}
+  - {name: short-summary, app: summarizer, max_tokens: 400, use: cheap}
+  - {name: json-mode, capability: json, use: strong}
+  - {name: short, max_tokens: 250, use: cheap}
+default: strong
+fallbacks:
+  mock/strong: [mock/cheap]
+  mock/cheap: [mock/strong]
+cascade:
+  min_avg_logprob: -0.35
+  uncertain_phrases: ["i don't know", "i am not sure", "i'm not sure", "cannot determine", "not enough information"]

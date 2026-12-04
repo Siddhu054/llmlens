@@ -1,0 +1,8 @@
+exact: {enabled: true, ttl_s: 86400}
+semantic: {enabled: true, ttl_s: 86400, max_entries: 20000}
+policy:
+  max_temperature: 0.3
+  cache_tool_calls: false
+  namespace_by_user: false
+  time_sensitive_patterns: ['\btoday\b', '\btomorrow\b', '\byesterday\b', '\bright now\b', '\bcurrent(ly)?\b', '\blatest\b', '\bthis (week|month|year)\b', '\b20\d\d-\d\d-\d\d\b']
+  personal_patterns: ['\bmy (account|order|balance|profile|password|subscription|invoice|payment)\b', '\bam i\b', '\bdo i have\b']

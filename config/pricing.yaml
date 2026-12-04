@@ -1,0 +1,14 @@
+# ILLUSTRATIVE reference prices, USD per 1M tokens. NOT facts about any provider.
+# Local models have no API price: these "shadow prices" encode only a relative cost
+# so that routing experiments can be expressed in money. Replace every entry from the
+# providers' official pricing pages, and update as_of.
+as_of: "2026-12-04"
+# Each model holds a price history; the entry with the latest effective_from <= call time applies.
+models:
+  mock/strong: [{effective_from: "2020-01-01", input: 3.00, output: 15.00, cached_input: 0.30}]
+  mock/cheap:  [{effective_from: "2020-01-01", input: 0.30, output: 1.50, cached_input: 0.03}]
+  mock/judge:  [{effective_from: "2020-01-01", input: 1.00, output: 5.00, cached_input: 0.10}]
+  # Shadow prices proportional to parameter count (1.0 USD/1M input tokens per 1.5B parameters, output 4x).
+  local/Qwen2.5-1.5B-Instruct: [{effective_from: "2020-01-01", input: 1.00, output: 4.00, cached_input: 1.00}]
+  local/Qwen2.5-0.5B-Instruct: [{effective_from: "2020-01-01", input: 0.33, output: 1.33, cached_input: 0.33}]
+  local/SmolLM2-1.7B-Instruct: [{effective_from: "2020-01-01", input: 1.13, output: 4.53, cached_input: 1.13}]

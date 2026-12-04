@@ -1,0 +1,13 @@
+# Dev keys only. Keys are hashed (sha256) at load; set LLMLENS_KEY_<APP> to override.
+apps:
+  docsqa:       {owner: docs,    key: dev-docsqa,       daily_budget_usd: 5, monthly_budget_usd: 100, rpm: 6000, models: ["*"], on_hard_limit: downgrade}
+  tickettriage: {owner: support, key: dev-tickettriage, daily_budget_usd: 5, monthly_budget_usd: 100, rpm: 6000, models: ["*"], on_hard_limit: block, cache: {semantic: false}}
+  summarizer:   {owner: content, key: dev-summarizer,   daily_budget_usd: 5, monthly_budget_usd: 100, rpm: 6000, models: ["*"], on_hard_limit: block}
+  sim-chat:      {owner: sim, key: dev-sim-chat,      daily_budget_usd: 20, monthly_budget_usd: 400, rpm: 60000, models: ["*"]}
+  sim-search:    {owner: sim, key: dev-sim-search,    daily_budget_usd: 20, monthly_budget_usd: 400, rpm: 60000, models: ["*"]}
+  sim-codegen:   {owner: sim, key: dev-sim-codegen,   daily_budget_usd: 20, monthly_budget_usd: 400, rpm: 60000, models: ["*"]}
+  sim-email:     {owner: sim, key: dev-sim-email,     daily_budget_usd: 20, monthly_budget_usd: 400, rpm: 60000, models: ["*"]}
+  sim-moderation: {owner: sim, key: dev-sim-moderation, daily_budget_usd: 20, monthly_budget_usd: 400, rpm: 60000, models: ["*"]}
+  sim-translate: {owner: sim, key: dev-sim-translate, daily_budget_usd: 20, monthly_budget_usd: 400, rpm: 60000, models: ["*"]}
+  sim-agent:     {owner: sim, key: dev-sim-agent,     daily_budget_usd: 20, monthly_budget_usd: 400, rpm: 60000, models: ["*"]}
+limits: {max_output_tokens: 2048, soft_budget_ratio: 0.8}

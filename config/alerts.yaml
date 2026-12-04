@@ -1,0 +1,11 @@
+# kind: spike (EWMA z-score), cusum (slow shift), threshold (absolute)
+rules:
+  - {name: error_spike,   metric: error_rate,    kind: spike, direction: up,   z: 5, min_delta: 0.10, severity: critical, min_samples: 20, cooldown_s: 1800}
+  - {name: latency_spike, metric: p95_latency_ms, kind: spike, direction: up,  z: 5, min_ratio: 1.6, severity: warning,  min_samples: 20, cooldown_s: 1800}
+  - {name: cost_spike,    metric: cost_per_request, kind: spike, direction: up, z: 5, min_ratio: 1.5, severity: warning, min_samples: 20, cooldown_s: 1800}
+  - {name: token_spike,   metric: tokens_per_request, kind: spike, direction: up, z: 5, min_ratio: 1.5, severity: warning, min_samples: 20, cooldown_s: 1800}
+  - {name: quality_drop,  metric: quality,       kind: cusum, direction: down, k: 0.5, h: 6, min_delta: 0.05, severity: critical, min_samples: 5, cooldown_s: 1800}
+  - {name: retrieval_drop, metric: retrieval_score, kind: spike, direction: down, z: 5, min_ratio: 1.4, severity: critical, min_samples: 10, cooldown_s: 1800}
+  - {name: schema_failures, metric: schema_failure_rate, kind: spike, direction: up, z: 5, min_delta: 0.10, severity: warning, min_samples: 10, cooldown_s: 1800}
+  - {name: query_drift,   metric: drift,         kind: threshold, above: 1.0, severity: warning, min_samples: 40, cooldown_s: 3600}
+warmup_buckets: 10

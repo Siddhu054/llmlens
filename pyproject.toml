@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "llmlens"
+version = "0.1.0"
+description = "LLMOps platform: gateway, observability, evals-as-code, cost optimization"
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi", "uvicorn[standard]", "pydantic>=2", "pydantic-settings", "httpx",
+  "sqlalchemy>=2", "alembic", "psycopg[binary]", "redis", "litellm", "openai",
+  "opentelemetry-sdk", "tiktoken", "pyyaml", "typer", "numpy", "scipy",
+  "scikit-learn", "joblib", "jsonschema", "prometheus-client",
+]
+
+[project.optional-dependencies]
+embeddings = ["sentence-transformers"]
+local = ["transformers", "accelerate", "datasets"]
+evals = ["mlflow", "ragas", "matplotlib"]
+dev = ["pytest", "pytest-asyncio", "ruff", "mypy", "pre-commit", "fakeredis[lua]", "pixeltable-pgserver", "types-PyYAML"]
+
+[project.scripts]
+llmlens = "llmlens.cli:app"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+pythonpath = ["src", "."]
+addopts = "-q"
+filterwarnings = ["ignore::DeprecationWarning"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["B008", "E501"]
+
+[tool.mypy]
+ignore_missing_imports = true
+python_version = "3.11"

@@ -1,0 +1,13 @@
+app: docsqa
+dataset: evals/docsqa/dataset.jsonl
+evaluators:
+  - {name: token_f1, type: deterministic}
+  - {name: contains_gold, type: deterministic}
+  - {name: retrieval_hit, type: deterministic}
+  - {name: correctness, type: judge, rubric: evals/judge/rubrics/correctness.md}
+  - {name: faithfulness, type: ragas}
+  - {name: answer_relevancy, type: ragas}
+  - {name: context_precision, type: ragas}
+  - {name: context_recall, type: ragas}
+gate: {max_regression: 0.03, confidence: 0.95, min_examples: 60, fail_on_any_threshold_violation: true}
+cost_budget: {max_cost_per_run_usd: 2.00}

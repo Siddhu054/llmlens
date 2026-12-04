@@ -1,0 +1,9 @@
+app: tickettriage
+dataset: evals/tickettriage/dataset.jsonl
+evaluators:
+  - {name: field_f1, type: deterministic}
+  - {name: category_acc, type: deterministic, check: field_accuracy, field: category}
+  - {name: priority_acc, type: deterministic, check: field_accuracy, field: priority}
+  - {name: triage_schema, type: deterministic}
+gate: {max_regression: 0.03, confidence: 0.95, min_examples: 60, fail_on_any_threshold_violation: true}
+cost_budget: {max_cost_per_run_usd: 2.00}
