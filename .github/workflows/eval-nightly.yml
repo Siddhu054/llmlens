@@ -6,7 +6,7 @@ permissions: {contents: read}
 jobs:
   full:
     runs-on: ubuntu-latest
-    env: {EMBEDDER: bge, MODEL_STRONG: local/Qwen2.5-1.5B-Instruct, MODEL_JUDGE: local/SmolLM2-1.7B-Instruct}
+    env: {EMBEDDER: bge, MODEL_STRONG: local/Qwen2.5-0.5B-Instruct-q4, MODEL_JUDGE: local/SmolLM2-360M-Instruct-q4}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

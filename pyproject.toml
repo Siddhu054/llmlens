@@ -16,7 +16,7 @@ dependencies = [
 
 [project.optional-dependencies]
 embeddings = ["sentence-transformers"]
-local = ["transformers", "accelerate", "datasets"]
+local = ["transformers", "onnxruntime", "datasets"]
 evals = ["mlflow", "ragas", "matplotlib"]
 dev = ["pytest", "pytest-asyncio", "ruff", "mypy", "pre-commit", "fakeredis[lua]", "pixeltable-pgserver", "types-PyYAML"]
 

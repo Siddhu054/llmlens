@@ -39,7 +39,7 @@ def make_target(app: str, version: str | None, retriever: Any = None, fault: str
         def t(ex: dict[str, Any]) -> tuple[Any, dict[str, Any]]:
             req, ids = qa.build_request(ex["input"], r, version)
             if fault == "broken_retrieval":
-                ids = [d["id"] for d in r.docs[:4]]
+                ids = [d["id"] for d in r.docs[:3]]
                 tpl = req.messages[0]["content"]
                 req = req.model_copy(update={"messages": qa.build_messages(ex["input"], [by[i] for i in ids], tpl)})
             return req, {"chunk_ids": ids, "contexts": [by[i] for i in ids]}

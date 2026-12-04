@@ -128,79 +128,84 @@ class LiteLLMProvider:
                           latency_ms=(time.perf_counter() - t0) * 1000, ttft_ms=ttft)
 
 
-class LocalHFProvider:
-    """Small local models with `transformers` (one resident model at a time, calls serialised)."""
+class LocalOnnxProvider:
+    """Small quantized models on CPU with onnxruntime (one resident model, calls serialised, greedy decoding)."""
 
-    REPOS = {
-        "local/Qwen2.5-0.5B-Instruct": "Qwen/Qwen2.5-0.5B-Instruct",
-        "local/Qwen2.5-1.5B-Instruct": "Qwen/Qwen2.5-1.5B-Instruct",
-        "local/SmolLM2-1.7B-Instruct": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+    # model id -> (ONNX repo, file, tokenizer/config repo)
+    MODELS = {
+        "local/Qwen2.5-0.5B-Instruct-q4": ("onnx-community/Qwen2.5-0.5B-Instruct", "onnx/model_q4.onnx", "Qwen/Qwen2.5-0.5B-Instruct"),
+        "local/SmolLM2-360M-Instruct-q4": ("HuggingFaceTB/SmolLM2-360M-Instruct", "onnx/model_q4.onnx", "HuggingFaceTB/SmolLM2-360M-Instruct"),
+        "local/SmolLM2-135M-Instruct-int8": ("HuggingFaceTB/SmolLM2-135M-Instruct", "onnx/model_int8.onnx", "HuggingFaceTB/SmolLM2-135M-Instruct"),
     }
 
-    def __init__(self) -> None:
+    def __init__(self, threads: int = 6) -> None:
+        self.threads = threads
         self.name: str | None = None
-        self.model: Any = None
+        self.sess: Any = None
         self.tok: Any = None
+        self.stop_ids: set[int] = set()
+        self.kv: tuple[int, int] = (0, 0)
         self.lock = asyncio.Lock()
 
     def _load(self, name: str) -> None:
         if self.name == name:
             return
-        if name not in self.REPOS:
+        if name not in self.MODELS:
             raise ProviderError("bad_request", f"unknown local model {name}", retryable=False)
         import gc
 
-        import torch
-        from transformers import AutoModelForCausalLM, AutoTokenizer
+        import onnxruntime as ort
+        from huggingface_hub import hf_hub_download
+        from transformers import AutoConfig, AutoTokenizer
 
-        self.model = None
+        self.sess = None
         gc.collect()
-        cuda = torch.cuda.is_available()
-        if cuda:
-            torch.cuda.empty_cache()
-        repo = self.REPOS[name]
-        self.tok = AutoTokenizer.from_pretrained(repo)
-        self.model = AutoModelForCausalLM.from_pretrained(
-            repo, dtype=torch.float16 if cuda else torch.bfloat16, device_map="cuda" if cuda else "cpu",
-            use_safetensors=True)
-        self.model.eval()
+        repo, file, base = self.MODELS[name]
+        cfg = AutoConfig.from_pretrained(base)
+        self.tok = AutoTokenizer.from_pretrained(base)
+        self.kv = (cfg.num_key_value_heads, cfg.hidden_size // cfg.num_attention_heads)
+        self.stop_ids = {self.tok.eos_token_id, *(i for i in self.tok.convert_tokens_to_ids(["<|im_end|>", "<|endoftext|>"]) if i is not None)}
+        opts = ort.SessionOptions()
+        opts.intra_op_num_threads = self.threads
+        self.sess = ort.InferenceSession(hf_hub_download(repo, file), opts, providers=["CPUExecutionProvider"])
         self.name = name
 
     def generate(self, req: LLMRequest, model: str) -> LLMResponse:
-        import torch
+        import numpy as np
 
         self._load(model)
         ids = self.tok.apply_chat_template(
             [{"role": m["role"], "content": content_text(m["content"])} for m in req.messages],
-            add_generation_prompt=True, return_tensors="pt", return_dict=True).to(self.model.device)
-        n_in = ids["input_ids"].shape[1]
-        limit = req.max_tokens or 256
-        first: list[float] = []
-        t0 = time.perf_counter()
-
-        def timer(_ids: Any, scores: Any) -> Any:
-            if not first:
-                first.append((time.perf_counter() - t0) * 1000)
-            return scores
-
-        torch.manual_seed(req.seed or 0)
-        sample: dict[str, Any] = (
-            {"do_sample": True, "temperature": req.temperature} if req.temperature > 0
-            else {"do_sample": False, "temperature": None, "top_p": None, "top_k": None})
-        with torch.inference_mode():
-            out = self.model.generate(**ids, max_new_tokens=limit, logits_processor=[timer],
-                                      return_dict_in_generate=True, output_scores=True,
-                                      pad_token_id=self.tok.pad_token_id or self.tok.eos_token_id, **sample)
-        new = out.sequences[0, n_in:]
+            add_generation_prompt=True, return_dict=True)["input_ids"]
+        names = [i.name for i in self.sess.get_inputs()]
+        pk = [n for n in names if n.startswith("past")]
+        heads, dim = self.kv
+        past = {n: np.zeros((1, heads, 0, dim), np.float32) for n in pk}
+        limit, cur, n_total = req.max_tokens or 256, np.array([ids], np.int64), len(ids)
+        out: list[int] = []
+        lps: list[float] = []
+        finish, ttft, t0 = "length", 0.0, time.perf_counter()
+        while len(out) < limit:
+            feed = {"input_ids": cur, "attention_mask": np.ones((1, n_total), np.int64), **past}
+            if "position_ids" in names:
+                feed["position_ids"] = np.arange(n_total - cur.shape[1], n_total, dtype=np.int64)[None]
+            res = self.sess.run(None, feed)
+            logits = res[0][0, -1].astype(np.float64)
+            t = int(logits.argmax())  # temperature is ignored: local decoding is always greedy
+            ttft = ttft or (time.perf_counter() - t0) * 1000
+            lps.append(float(-np.log(np.exp(logits - logits[t]).sum())))
+            past = {n: res[i + 1] for i, n in enumerate(pk)}
+            if t in self.stop_ids:
+                finish = "stop"
+                break
+            out.append(t)
+            cur, n_total = np.array([[t]], np.int64), n_total + 1
         ms = (time.perf_counter() - t0) * 1000
-        lps = [torch.log_softmax(s[0].float(), -1)[t].item() for s, t in zip(out.scores, new, strict=False)]
-        text = self.tok.decode(new, skip_special_tokens=True).strip()
+        text = self.tok.decode(out, skip_special_tokens=True).strip()
         for s in req.stop or []:
             text = text.split(s)[0]
-        return LLMResponse(
-            text=text, model=model, provider="local", usage=Usage(input_tokens=n_in, output_tokens=len(new)),
-            finish_reason="length" if len(new) >= limit else "stop", latency_ms=ms,
-            ttft_ms=first[0] if first else ms, avg_logprob=sum(lps) / len(lps) if lps else None)
+        return LLMResponse(text=text, model=model, provider="local", usage=Usage(input_tokens=len(ids), output_tokens=len(out)),
+                           finish_reason=finish, latency_ms=ms, ttft_ms=ttft, avg_logprob=sum(lps) / len(lps) if lps else None)
 
     async def complete(self, req: LLMRequest, model: str) -> LLMResponse:
         async with self.lock:
@@ -217,7 +222,7 @@ class MultiProvider:
 
     def __init__(self, mock: LLMProvider | None = None):
         self.mock: LLMProvider = mock or MockProvider()
-        self.local: LLMProvider = LocalHFProvider()
+        self.local: LLMProvider = LocalOnnxProvider()
         self.lite: LLMProvider = LiteLLMProvider()
 
     def _pick(self, model: str) -> LLMProvider:

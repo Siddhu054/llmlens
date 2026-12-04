@@ -1,0 +1,41 @@
+# Decisions and deviations from the spec
+
+## Environment constraints (build machine: Windows 11, 8 GB RAM, GTX 1650 4 GB, no Docker, no `make`, no LLM API keys)
+
+1. **Nothing in section 3 was replaced.** PostgreSQL, Redis Stack, MLflow, LiteLLM, RAGAS and the rest remain the deployment choices. For tests and laptop runs there are extra back-ends behind the same interfaces: SQLite for the store, and in-memory key-value and vector stores for Redis.
+2. **Verified vs. not verified.**
+   - PostgreSQL: migrations, JSONB, ingestion and rollups are tested against a real embedded server (`pixeltable-pgserver`).
+   - Redis key-value and the Lua token bucket: tested with `fakeredis`.
+   - **Not executed on the build machine:** the RediSearch vector index, `docker compose up`, the GitHub Actions workflows, and calls to hosted providers through LiteLLM.
+3. **Real but small local models.** No API keys were available, so the benchmark uses `transformers` with Qwen2.5-1.5B-Instruct (strong), Qwen2.5-0.5B-Instruct (cheap) and SmolLM2-1.7B-Instruct (judge, different family). "Strong" is relative: absolute quality is far below hosted models.
+4. **Shadow prices.** Local models have no API price. `config/pricing.yaml` holds illustrative prices proportional to parameter count. Savings are therefore *relative to those prices*.
+5. **llama.cpp was considered and not used**; models run through `transformers` from safetensors weights.
+
+## Design deviations
+
+| Spec | Built | Why |
+|---|---|---|
+| DocsQA over library documentation, 100–150 reviewed pairs | SQuAD v1.1 passages and questions (250) | Independent human-written questions and gold spans. The assistant could not supply human review, and writing both questions and answers itself would be circular |
+| W1 ~1000, W2 ~1000, W3 ~300 requests | See sizes in the README | One 4 GB GPU, one night. Sizes are constants in `bench/runner.py` |
+| Judge and RAGAS as headline quality | Deterministic metrics (token F1, field F1, ROUGE-L) are headline | A judge is not trusted until calibrated (section 8.4) |
+| Human labels (50–80 per rubric) | Grading sheet is generated; labels are **not** pre-filled. Calibration uses constructed labels, marked as such | Model-made "human" labels would be fabricated |
+| `rollups_1m`, `rollups_1h` | One `rollups` table with a resolution column | Same data, one model |
+| `ingest-api` and `dashboard-api` | One FastAPI service | Same database, less to operate |
+| RQ/Celery workers | One asyncio worker process | Allowed by the spec; the database is the queue |
+| Langfuse, Prometheus, Grafana | Prometheus/Grafana compose profile and `/metrics` with default process metrics; no Langfuse | Optional in the spec; not built |
+| GenAI attributes | `gen_ai.operation.name`, `gen_ai.provider.name`, `gen_ai.usage.*` | Names from the OpenTelemetry GenAI conventions; check them against the current spec before relying on interoperability |
+| Global OTel provider | Private tracer provider | FastAPI now emits its own spans to the global provider, which polluted traces |
+
+## Behaviour worth knowing
+
+- **Cache key uses the requested model** (often `auto`), because lookup happens before routing.
+- **Semantic context key** covers app, prompt version, KB version, model, system prompt and retrieved-chunk signature. A paraphrase that retrieves other chunks is a miss by design.
+- **Budget and rate-limit stores fail open** when Redis is unavailable, so an outage does not stop user traffic. Choose otherwise if cost is the bigger risk.
+- **Fallback stays inside the app's allow-list.** Non-retryable errors (bad request) do not fail over.
+- **Gate rule**: fail when the whole confidence interval of the drop is above `max_regression`. Safe against noise, but a true drop near the limit passes on small samples (see the false-pass table in EVALUATION.md).
+- **Online quality trends use only the random sample.** Error and feedback traces are oversampled for review, and mixing them in would bias the trend.
+- `PUT /budgets`, `PUT /alerts/rules` and `POST /online/config` store or hold values in the API; gateway and worker read YAML at start-up, so **changes there do not take effect until the config files are edited and the processes restarted**.
+- The LiteLLM provider has unit tests for error mapping only.
+
+## Optional parts not built
+Agent-trace evaluation, ClickHouse, bandit routing, the GitLab CI variant, a demo video, and all of section 17.

@@ -19,17 +19,17 @@ from llmlens.config import ROOT, get_settings
 from llmlens.evals.record_replay import RecordReplayProvider
 from llmlens.evals.stats import bootstrap_diff, bootstrap_mean
 from llmlens.gateway.auth import AppPolicy
-from llmlens.gateway.cache.semantic import question_of
 from llmlens.gateway.router.learned import LearnedRouter
 from llmlens.gateway.tokens import OptimizeConfig, optimize
 from llmlens.interfaces import Embedder, LLMRequest
 
 CASSETTE = ROOT / "bench" / "cassettes" / "bench.jsonl"
 RESULTS = ROOT / "bench" / "results"
-SIZES = {"W1": 400, "W2": 110, "W3": 45}
+SIZES = {"W1": 120, "W2": 33, "W3": 18}
 MARGIN = 0.05
 ABLATIONS = {"trim_context": OptimizeConfig(trim_context=True), "compact_prompt": OptimizeConfig(compact_prompt=True),
-             "output_control": OptimizeConfig(output_control=True)}
+             "output_control": OptimizeConfig(output_control=True, max_output_tokens=16)}
+ABLATION_APPS = ("docsqa",)  # the only app with context, filler instructions and short gold answers
 
 
 def capped(req: LLMRequest) -> LLMRequest:
@@ -66,7 +66,7 @@ class Bench:
                 for it in items:
                     add(model, capped(it.req))
                     add(model, capped(optimize(it.req, OPT)[0]))
-        for app in wl.PRIMARY:
+        for app in ABLATION_APPS:
             for ex in wl.load(app, "test"):
                 for cfg in ABLATIONS.values():
                     add(self.strong, capped(optimize(self.request(app, ex), cfg)[0]))
@@ -264,7 +264,7 @@ class Bench:
 
     async def ablations(self) -> dict[str, Any]:
         out = {}
-        for app in wl.PRIMARY:
+        for app in ABLATION_APPS:
             v: dict[str, Any] = {"none": lambda ex, app=app: self.request(app, ex)}
             for k, cfg in ABLATIONS.items():
                 v[k] = lambda ex, app=app, cfg=cfg: capped(optimize(self.request(app, ex), cfg)[0])

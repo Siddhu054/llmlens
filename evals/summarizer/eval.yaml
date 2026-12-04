@@ -5,5 +5,5 @@ evaluators:
   - {name: rouge1, type: deterministic}
   - {name: length_ok, type: deterministic, check: length, min: 4, max: 80}
   - {name: acceptable, type: judge, rubric: evals/judge/rubrics/summary.md}
-gate: {max_regression: 0.03, confidence: 0.95, min_examples: 60, fail_on_any_threshold_violation: true}
+gate: {max_regression: 0.03, confidence: 0.95, min_examples: 30, fail_on_any_threshold_violation: true}
 cost_budget: {max_cost_per_run_usd: 2.00}

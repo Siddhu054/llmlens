@@ -16,7 +16,17 @@ from llmlens.detect.clusters import cluster, failing_queries, top_queries
 from llmlens.embeddings import get_embedder
 from llmlens.gateway.auth import AppRegistry
 from llmlens.gateway.budgets import forecast_month_end
-from llmlens.ingest.models import Alert, App, BudgetOverride, Comparison, EvalResult, EvalRun, OnlineScore, Span, Trace
+from llmlens.ingest.models import (
+    Alert,
+    App,
+    BudgetOverride,
+    Comparison,
+    EvalResult,
+    EvalRun,
+    OnlineScore,
+    Span,
+    Trace,
+)
 from llmlens.ingest.rollups import aggregate, fetch_calls, series
 from llmlens.ingest.store import SqlTraceStore
 from llmlens.prompts.registry import PromptRegistry

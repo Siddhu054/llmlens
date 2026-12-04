@@ -9,6 +9,6 @@ models:
   mock/cheap:  [{effective_from: "2020-01-01", input: 0.30, output: 1.50, cached_input: 0.03}]
   mock/judge:  [{effective_from: "2020-01-01", input: 1.00, output: 5.00, cached_input: 0.10}]
   # Shadow prices proportional to parameter count (1.0 USD/1M input tokens per 1.5B parameters, output 4x).
-  local/Qwen2.5-1.5B-Instruct: [{effective_from: "2020-01-01", input: 1.00, output: 4.00, cached_input: 1.00}]
-  local/Qwen2.5-0.5B-Instruct: [{effective_from: "2020-01-01", input: 0.33, output: 1.33, cached_input: 0.33}]
-  local/SmolLM2-1.7B-Instruct: [{effective_from: "2020-01-01", input: 1.13, output: 4.53, cached_input: 1.13}]
+  local/Qwen2.5-0.5B-Instruct-q4: [{effective_from: "2020-01-01", input: 0.33, output: 1.33, cached_input: 0.33}]
+  local/SmolLM2-360M-Instruct-q4: [{effective_from: "2020-01-01", input: 0.24, output: 0.96, cached_input: 0.24}]
+  local/SmolLM2-135M-Instruct-int8: [{effective_from: "2020-01-01", input: 0.09, output: 0.36, cached_input: 0.09}]

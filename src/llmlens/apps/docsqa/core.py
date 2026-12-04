@@ -42,7 +42,7 @@ class Retriever:
         qw = words(q)
         return sorted(hits, key=lambda h: -(h[1] + 0.3 * len(qw & words(h[0]["text"])) / (len(qw) or 1)))[:k]
 
-    def search(self, q: str, k: int = 4) -> list[tuple[dict[str, Any], float]]:
+    def search(self, q: str, k: int = 3) -> list[tuple[dict[str, Any], float]]:
         return self.rerank(q, self.dense(q), k)
 
 
@@ -52,7 +52,7 @@ def build_messages(question: str, chunks: list[str], template: str) -> list[dict
             {"role": "user", "content": f"Passages:\n{ctx}\n\nQuestion: {' '.join(question.split())}"}]
 
 
-def build_request(question: str, r: Retriever, version: str | None = None, k: int = 4) -> tuple[LLMRequest, list[str]]:
+def build_request(question: str, r: Retriever, version: str | None = None, k: int = 3) -> tuple[LLMRequest, list[str]]:
     v, tpl = load_prompt(APP, version)
     hits = r.search(question, k)
     ids = [d["id"] for d, _ in hits]
@@ -61,7 +61,7 @@ def build_request(question: str, r: Retriever, version: str | None = None, k: in
                                        context_hash=digest(sorted(ids))[:16])), ids
 
 
-async def answer(question: str, client: GatewayClient, r: Retriever, version: str | None = None, k: int = 4,
+async def answer(question: str, client: GatewayClient, r: Retriever, version: str | None = None, k: int = 3,
                  broken_retrieval: bool = False, **kw: Any) -> dict[str, Any]:
     v, tpl = load_prompt(APP, version)
     with span("app.request", kind="app", app=APP, query=question):

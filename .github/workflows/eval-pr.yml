@@ -8,7 +8,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       EMBEDDER: bge
-      MODEL_STRONG: local/Qwen2.5-1.5B-Instruct
+      MODEL_STRONG: local/Qwen2.5-0.5B-Instruct-q4
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

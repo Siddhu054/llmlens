@@ -18,7 +18,7 @@ from llmlens.gateway.tokens import OptimizeConfig
 from llmlens.interfaces import Embedder, LLMProvider
 
 CONFIGS = ["C0_strong", "C1_cheap", "C2_rules", "C3_learned", "C4_cascade", "C5_learned+cache", "C6_full"]
-OPT = OptimizeConfig(trim_context=True, max_chunks=2, compact_prompt=True, output_control=True, max_output_tokens=64)
+OPT = OptimizeConfig(trim_context=True, max_chunks=2, compact_prompt=True)
 
 
 def build(name: str, provider: LLMProvider, strong: str, cheap: str, learned: LearnedRouter | None, emb: Embedder,

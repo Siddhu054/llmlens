@@ -120,6 +120,14 @@ def bench_run(mode: str = "replay") -> None:
     typer.echo(json.dumps({k: v for k, v in s.items() if k != "table"}, indent=1))
 
 
+@bench_app.command("gate")
+def bench_gate(mode: str = "auto") -> None:
+    """Validate the regression gate on real degradations."""
+    from llmlens.bench.gate_validation import main
+
+    typer.echo(json.dumps(asyncio.run(main(mode)), indent=1))
+
+
 @prompts_app.command("sync")
 def prompts_sync(label: str | None = None) -> None:
     from llmlens.ingest.store import SqlTraceStore
