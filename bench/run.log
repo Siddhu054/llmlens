@@ -1,0 +1,31 @@
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights:  20%|██        | 40/199 [00:00<00:00, 383.43it/s]Loading weights:  44%|████▎     | 87/199 [00:00<00:00, 425.24it/s]Loading weights:  72%|███████▏  | 144/199 [00:00<00:00, 489.55it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 636.46it/s]
+C0_strong {'quality': 0.478, 'lo': 0.41, 'hi': 0.547, 'cost_per_1k': 0.158, 'p50': 15080.696, 'p95': 27204.459, 'p99': 35819.777, 'ttft_p50': 7499.884, 'overhead_p50': 0.058, 'hit_rate': 0.0, 'exact_hits': 0.0, 'semantic_hits': 0.0, 'share_cheap': 0.0, 'escalation': 0.0, 'wasted_cost_share': 0.0}
+C1_cheap {'quality': 0.08, 'lo': 0.063, 'hi': 0.098, 'cost_per_1k': 0.054, 'p50': 4645.857, 'p95': 10140.082, 'p99': 17435.612, 'ttft_p50': 1254.963, 'overhead_p50': 0.027, 'hit_rate': 0.0, 'exact_hits': 0.0, 'semantic_hits': 0.0, 'share_cheap': 1.0, 'escalation': 0.0, 'wasted_cost_share': 0.0, 'dq': -0.398, 'dq_lo': -0.467, 'dq_hi': -0.329, 'worse_share': 0.671, 'cost_saving': 0.659, 'p50_change': -0.692}
+C2_rules {'quality': 0.358, 'lo': 0.287, 'hi': 0.431, 'cost_per_1k': 0.14, 'p50': 11504.667, 'p95': 27204.669, 'p99': 35820.073, 'ttft_p50': 7500.026, 'overhead_p50': 0.228, 'hit_rate': 0.0, 'exact_hits': 0.0, 'semantic_hits': 0.0, 'share_cheap': 0.294, 'escalation': 0.0, 'wasted_cost_share': 0.0, 'dq': -0.12, 'dq_lo': -0.162, 'dq_hi': -0.085, 'worse_share': 0.266, 'cost_saving': 0.113, 'p50_change': -0.237}
+C3_learned {'quality': 0.478, 'lo': 0.41, 'hi': 0.547, 'cost_per_1k': 0.158, 'p50': 15082.028, 'p95': 27206.449, 'p99': 35821.322, 'ttft_p50': 7501.051, 'overhead_p50': 1.423, 'hit_rate': 0.0, 'exact_hits': 0.0, 'semantic_hits': 0.0, 'share_cheap': 0.0, 'escalation': 0.0, 'wasted_cost_share': 0.0, 'dq': 0.0, 'dq_lo': 0.0, 'dq_hi': 0.0, 'worse_share': 0.0, 'cost_saving': 0.0, 'p50_change': 0.0}
+C4_cascade {'quality': 0.464, 'lo': 0.396, 'hi': 0.532, 'cost_per_1k': 0.207, 'p50': 19584.125, 'p95': 37209.473, 'p99': 46773.786, 'ttft_p50': 12652.839, 'overhead_p50': 0.035, 'hit_rate': 0.0, 'exact_hits': 0.0, 'semantic_hits': 0.0, 'share_cheap': 0.021, 'escalation': 0.979, 'wasted_cost_share': 0.253, 'dq': -0.015, 'dq_lo': -0.034, 'dq_hi': 0.0, 'worse_share': 0.021, 'cost_saving': -0.31, 'p50_change': 0.299}
+C5_learned+cache {'quality': 0.507, 'lo': 0.438, 'hi': 0.576, 'cost_per_1k': 0.084, 'p50': 10812.27, 'p95': 24497.863, 'p99': 35353.314, 'ttft_p50': 1774.835, 'overhead_p50': 1.549, 'hit_rate': 0.406, 'exact_hits': 0.287, 'semantic_hits': 0.119, 'false_hit_rate': 0.0, 'share_cheap': 0.0, 'escalation': 0.0, 'wasted_cost_share': 0.0, 'dq': 0.029, 'dq_lo': 0.004, 'dq_hi': 0.059, 'worse_share': 0.007, 'cost_saving': 0.467, 'p50_change': -0.283}
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+C6_full {'quality': 0.461, 'lo': 0.4, 'hi': 0.524, 'cost_per_1k': 0.068, 'p50': 6461.08, 'p95': 20502.617, 'p99': 24730.144, 'ttft_p50': 1775.168, 'overhead_p50': 13.714, 'hit_rate': 0.406, 'exact_hits': 0.287, 'semantic_hits': 0.119, 'false_hit_rate': 0.0, 'share_cheap': 0.0, 'escalation': 0.0, 'wasted_cost_share': 0.0, 'dq': -0.017, 'dq_lo': -0.056, 'dq_hi': 0.021, 'worse_share': 0.077, 'cost_saving': 0.569, 'p50_change': -0.572}
+2026/12/04 04:30:09 INFO mlflow.agent.hint: Load the `mlflow-trace-instrumentation` skill at C:\Users\SIDDH\Desktop\LLMLens\.venv\Lib\site-packages\mlflow\assistant\skills\mlflow-trace-instrumentation\SKILL.md before writing any tracing code; it ships with this MLflow install. Set MLFLOW_DISABLE_AGENT_HINT=1 to silence this.
+2026/12/04 04:30:15 INFO mlflow.store.db.utils: Creating initial MLflow database tables...
+2026/12/04 04:30:16 INFO mlflow.store.db.utils: Updating database tables
+2026/12/04 04:30:26 INFO mlflow.tracking.fluent: Experiment with name 'llmlens-bench' does not exist. Creating a new experiment.
+{
+ "created": "2026-12-04 04:30:00",
+ "strong": "local/Qwen2.5-0.5B-Instruct-q4",
+ "cheap": "local/SmolLM2-135M-Instruct-int8",
+ "sizes": {
+  "W1": 100,
+  "W2": 33,
+  "W3": 10
+ },
+ "theta": 0.99,
+ "tau": 0.5,
+ "cascade_logprob": -0.15,
+ "pareto_front": [
+  "C1_cheap",
+  "C5_learned+cache",
+  "C6_full"
+ ]
+}

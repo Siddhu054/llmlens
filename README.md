@@ -27,33 +27,54 @@ More: [architecture](docs/ARCHITECTURE.md) · [evaluation](docs/EVALUATION.md) �
 ## Results
 
 <!-- table:meta -->
+Run 2026-12-04 04:30:00. Strong `local/Qwen2.5-0.5B-Instruct-q4`, cheap `local/SmolLM2-135M-Instruct-int8`. Requests: {'W1': 100, 'W2': 33, 'W3': 10}. τ = 0.5, θ = 0.99, cascade log-probability threshold = -0.15. Pareto frontier (pooled): C1_cheap, C5_learned+cache, C6_full.
 <!-- /table -->
 
 Pooled over the three workloads. Quality is the mean of deterministic metrics (token F1, field F1, ROUGE-L), dominated by DocsQA because it has the most requests; per-workload tables are in [EVALUATION.md](docs/EVALUATION.md).
 
 <!-- table:main -->
+| Config | Quality [95% CI] | Δ vs strong (paired) [95% CI] | Cost saved vs strong | p50 | p95 | Cache hits | False hits / semantic hits | Escalated | Cheap share of calls |
+|---|---|---|---|---|---|---|---|---|---|
+| C0_strong | 0.478 [0.410, 0.547] | – | – | 15.08 s | 27.20 s | – | – | – | 0.0% |
+| C1_cheap | 0.080 [0.063, 0.098] | -0.398 [-0.467, -0.329] | 65.9% | 4.65 s | 10.14 s | – | – | – | 100.0% |
+| C2_rules | 0.358 [0.287, 0.431] | -0.120 [-0.162, -0.085] | 11.3% | 11.50 s | 27.20 s | – | – | – | 29.4% |
+| C3_learned | 0.478 [0.410, 0.547] | +0.000 [+0.000, +0.000] | 0.0% | 15.08 s | 27.21 s | – | – | – | 0.0% |
+| C4_cascade | 0.464 [0.396, 0.532] | -0.015 [-0.034, +0.000] | -31.0% | 19.58 s | 37.21 s | – | – | 97.9% | 2.1% |
+| C5_learned+cache | 0.507 [0.438, 0.576] | +0.029 [+0.004, +0.059] | 46.7% | 10.81 s | 24.50 s | 40.6% | 0.0% | – | 0.0% |
+| C6_full | 0.461 [0.400, 0.524] | -0.017 [-0.056, +0.021] | 56.9% | 6.46 s | 20.50 s | 40.6% | 0.0% | – | 0.0% |
 <!-- /table -->
 
 ![Pareto chart](docs/IMAGES/pareto.png)
 
+How to read this:
+
+- **Routing saved nothing with this model pair.** The 135M model is too weak: it ignores the JSON instruction in TicketTriage entirely. The learned router correctly sends everything to the strong model, the cascade escalates almost everything and costs *more*, and the keyword rules lose quality.
+- **All measured savings come from caching and token trimming.** The cache savings depend on how often the W1 stream repeats questions, which is a design choice of the workload.
+- **Do not read the gain of C5 over C0 as caching improving quality.** A reworded question gets the cached answer to another wording, which the small model probably answered better. Repeats are also treated as independent, so that interval is too narrow.
+- **The semantic cache missed its false-hit target** on labelled Quora pairs at every threshold tried (see EVALUATION.md section 4). Zero false hits in W1 reflects easy templated paraphrases and few semantic hits.
+
 ### Regression gate on real degradations
 
 <!-- table:gate -->
+_Not run yet._
 <!-- /table -->
 
 ### Judge calibration
 
 <!-- table:judge -->
+_Not run yet._
 <!-- /table -->
 
 ### Fault injection (simulated traffic, virtual time)
 
 <!-- table:faults -->
+_Not run yet._
 <!-- /table -->
 
 ### Gateway overhead
 
 <!-- table:load -->
+_Not run yet._
 <!-- /table -->
 
 ## Setup

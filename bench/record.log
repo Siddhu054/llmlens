@@ -5,3 +5,14 @@ record 50/716 live=0 0s
 record 100/716 live=0 0s
 record 150/716 live=0 0s
 record 200/716 live=6 225s
+record 250/716 live=56 964s
+record 300/716 live=106 1328s
+record 350/716 live=156 1624s
+record 400/716 live=206 1855s
+record 450/716 live=256 2168s
+record 500/716 live=306 3057s
+record 550/716 live=356 3768s
+record 600/716 live=406 4278s
+record 650/716 live=456 4892s
+record 700/716 live=506 5258s
+{'planned': 716, 'done': 716, 'live': 521}
