@@ -40,6 +40,20 @@
   "n_other": 13.0,
   "gap": 0.33370726495726494
  },
- "human_agreement": "not available: grade human_labels.todo.jsonl and save it as human_labels.jsonl",
+ "human_agreement": {
+  "n": 34,
+  "unparseable": 26,
+  "accuracy": 0.6470588235294118,
+  "kappa": 0.25274725274725285,
+  "spearman": 0.25274725274725274,
+  "confusion": {
+   "label0_judge0": 7,
+   "label0_judge1": 6,
+   "label1_judge0": 6,
+   "label1_judge1": 15
+  },
+  "trusted": false,
+  "kappa_min": 0.6
+ },
  "trusted_for_gating": false
 }

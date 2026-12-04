@@ -83,6 +83,10 @@ def blocks() -> dict[str, str]:
         pair = ("**not measurable: the judge gave no parseable pairwise verdict**" if not pw["n"] else
                 f"n = {pw['n']}; first slot preferred in both orders {pc(pw['first_bias_rate'])}, second slot {pc(pw['second_bias_rate'])}, inconsistent {pc(pw['inconsistent_rate'])}, correct winner {pc(pw['correct_winner_rate'])}")
         verb = (f"**too few parseable pairs to say anything (n = {vb['n']})**" if vb["n"] < 10 else f"wrong answers flipped to correct by padding {pc(vb.get('flip_up_rate'))} (n = {vb['n']})")
+        h = c["human_agreement"]
+        if isinstance(h, dict):
+            c["human_agreement"] = (f"{h['n']} parseable verdicts on human-graded answers ({h['unparseable']} unparseable), accuracy {h.get('accuracy', 0):.3f}, "
+                                    f"**κ = {h.get('kappa', 0):.3f}** (threshold {h.get('kappa_min')}), confusion {h.get('confusion')}")
         pref = f"judge-minus-F1 gap on its own outputs vs the strong model's {sp['gap']:+.3f} (n = {sp['n_same']:.0f} and {sp['n_other']:.0f})" if "gap" in sp else "not measured"
         out["judge"] = (f"Judge `{c['judge']}`; labels: {c['label_source']}. {a['n']} parseable verdicts, {a['unparseable']} unparseable. Accuracy {a.get('accuracy', 0):.3f}, **κ = {a.get('kappa', 0):.3f}** "
                         f"(threshold {a.get('kappa_min')}), so the judge is **{'trusted' if c['trusted_for_gating'] else 'not trusted for gating'}**. Confusion: {a.get('confusion')}.\n\n"

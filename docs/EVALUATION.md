@@ -206,7 +206,7 @@ Judge `local/SmolLM2-360M-Instruct-q4`; labels: constructed (SQuAD gold), not hu
 - Position bias: **not measurable: the judge gave no parseable pairwise verdict**.
 - Verbosity bias: **too few parseable pairs to say anything (n = 1)**.
 - Self-preference: judge-minus-F1 gap on its own outputs vs the strong model's +0.334 (n = 16 and 13).
-- Human agreement: not available: grade human_labels.todo.jsonl and save it as human_labels.jsonl.
+- Human agreement: 34 parseable verdicts on human-graded answers (26 unparseable), accuracy 0.647, **κ = 0.253** (threshold 0.6), confusion {'label0_judge0': 7, 'label0_judge1': 6, 'label1_judge0': 6, 'label1_judge1': 15}.
 <!-- /table -->
 
 ## 9. Regression gate
