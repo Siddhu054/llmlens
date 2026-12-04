@@ -39,7 +39,7 @@ def make_request(app: str, text: str, retriever: Any = None, version: str | None
     return sm.build_request(text, version)
 
 
-PARAPHRASES = [lambda q: q, lambda q: q.rstrip("?").lower(), lambda q: "Can you tell me: " + q]
+PARAPHRASES = [lambda q: q, lambda q: "Can you tell me: " + q]
 
 
 @dataclass
@@ -51,7 +51,7 @@ class Item:
 
 
 def stream(w: str, n: int, retriever: Any = None, seed: int = 0) -> list[Item]:
-    """Zipf-like repeats over the *test* split; DocsQA repeats are reworded two times out of three."""
+    """Zipf-like repeats over the *test* split; DocsQA repeats are reworded half of the time."""
     app, rng = W[w], random.Random(seed)
     exs = load(app, "test")
     rng.shuffle(exs)

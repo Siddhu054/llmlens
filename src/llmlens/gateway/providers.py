@@ -129,7 +129,7 @@ class LiteLLMProvider:
 
 
 class LocalOnnxProvider:
-    """Small quantized models on CPU with onnxruntime (one resident model, calls serialised, greedy decoding)."""
+    """Small quantized models on CPU with onnxruntime (two resident models, calls serialised, greedy decoding)."""
 
     # model id -> (ONNX repo, file, tokenizer/config repo)
     MODELS = {
@@ -141,6 +141,7 @@ class LocalOnnxProvider:
     def __init__(self, threads: int = 6) -> None:
         self.threads = threads
         self.name: str | None = None
+        self.loaded: dict[str, tuple[Any, Any, tuple[int, int], set[int]]] = {}
         self.sess: Any = None
         self.tok: Any = None
         self.stop_ids: set[int] = set()
@@ -152,14 +153,16 @@ class LocalOnnxProvider:
             return
         if name not in self.MODELS:
             raise ProviderError("bad_request", f"unknown local model {name}", retryable=False)
-        import gc
-
+        if name in self.loaded:
+            self.sess, self.tok, self.kv, self.stop_ids = self.loaded[name]
+            self.name = name
+            return
         import onnxruntime as ort
         from huggingface_hub import hf_hub_download
         from transformers import AutoConfig, AutoTokenizer
 
-        self.sess = None
-        gc.collect()
+        while len(self.loaded) > 1:
+            self.loaded.pop(next(iter(self.loaded)))
         repo, file, base = self.MODELS[name]
         cfg = AutoConfig.from_pretrained(base)
         self.tok = AutoTokenizer.from_pretrained(base)
@@ -168,6 +171,7 @@ class LocalOnnxProvider:
         opts = ort.SessionOptions()
         opts.intra_op_num_threads = self.threads
         self.sess = ort.InferenceSession(hf_hub_download(repo, file), opts, providers=["CPUExecutionProvider"])
+        self.loaded[name] = (self.sess, self.tok, self.kv, self.stop_ids)
         self.name = name
 
     def generate(self, req: LLMRequest, model: str) -> LLMResponse:

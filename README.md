@@ -91,7 +91,7 @@ Reproduce: `make bench` (replays the committed recordings), `make eval-smoke`, `
 - The gate is built to avoid false failures; a real drop close to `max_regression` can pass on small samples.
 - Semantic-cache hits can be wrong. The measured false-hit rate is in the table; a stricter θ trades hits for safety.
 - TicketTriage tickets are synthetic templates shared across splits, so learned-router results on them are optimistic.
-- Paraphrases in W1 are templated (lower-casing, a prefix). Real paraphrases are harder to match and easier to confuse.
+- Paraphrases in W1 are templated (a prefix). Real paraphrases are harder to match and easier to confuse.
 - Fault detection is measured on simulated signals that were designed alongside the detectors.
 - Alert rules, budgets and online sampling changed through the API do not reach running processes; edit the YAML and restart.
 

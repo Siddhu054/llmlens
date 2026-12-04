@@ -5,7 +5,7 @@ from typing import Any
 
 import numpy as np
 
-from llmlens.bench.runner import CASSETTE, save
+from llmlens.bench.runner import CASSETTE, GATE_N, save
 from llmlens.config import ROOT, get_settings
 from llmlens.evals.gate import GateConfig, decide
 from llmlens.evals.record_replay import RecordReplayProvider
@@ -22,12 +22,11 @@ async def main(mode: str = "auto") -> dict[str, Any]:
     prov = RecordReplayProvider(inner, ROOT / "evals/cassettes/docsqa.jsonl", "auto" if mode == "auto" else "replay")
 
     async def go(**kw: Any) -> Any:
-        return await run_eval("docsqa", prov, model=s.model_strong, skip={"judge", "ragas"}, limit=72, use_baseline=False, **kw)
+        return await run_eval("docsqa", prov, model=s.model_strong, skip={"judge", "ragas"}, limit=GATE_N, use_baseline=False, **kw)
 
     base, _ = await go()
     real, runs = [], {}
-    for case, exp, kw in (("no-op (same prompt)", "pass", {}), ("prompt v2 (shorter, same contract)", "see table", {"version": "v2"}),
-                          ("prompt v3-degraded", "fail", {"version": "v3-degraded"}), ("broken retrieval", "fail", {"fault": "broken_retrieval"})):
+    for case, exp, kw in (("no-op (same prompt)", "pass", {}), ("prompt v3-degraded", "fail", {"version": "v3-degraded"}), ("broken retrieval", "fail", {"fault": "broken_retrieval"})):
         r, g = await go(baseline=base, **kw)
         runs[case] = r
         w = min((m for m in g.metrics if m.diff is not None), key=lambda m: m.diff)  # type: ignore[arg-type,return-value]

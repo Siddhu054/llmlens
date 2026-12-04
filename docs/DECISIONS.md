@@ -1,24 +1,27 @@
 # Decisions and deviations from the spec
 
-## Environment constraints (build machine: Windows 11, 8 GB RAM, GTX 1650 4 GB, no Docker, no `make`, no LLM API keys)
+## Environment constraints (build machine: Windows 11, 8 GB RAM, CUDA not available to PyTorch, no Docker, no `make`, no LLM API keys)
 
 1. **Nothing in section 3 was replaced.** PostgreSQL, Redis Stack, MLflow, LiteLLM, RAGAS and the rest remain the deployment choices. For tests and laptop runs there are extra back-ends behind the same interfaces: SQLite for the store, and in-memory key-value and vector stores for Redis.
 2. **Verified vs. not verified.**
    - PostgreSQL: migrations, JSONB, ingestion and rollups are tested against a real embedded server (`pixeltable-pgserver`).
    - Redis key-value and the Lua token bucket: tested with `fakeredis`.
    - **Not executed on the build machine:** the RediSearch vector index, `docker compose up`, the GitHub Actions workflows, and calls to hosted providers through LiteLLM.
-3. **Real but small local models.** No API keys were available, so the benchmark uses `transformers` with Qwen2.5-1.5B-Instruct (strong), Qwen2.5-0.5B-Instruct (cheap) and SmolLM2-1.7B-Instruct (judge, different family). "Strong" is relative: absolute quality is far below hosted models.
+3. **Real but small local models.** No API keys were available, so the benchmark runs quantized ONNX models on CPU (`LocalOnnxProvider`): Qwen2.5-0.5B-Instruct q4 (strong), SmolLM2-135M-Instruct int8 (cheap) and SmolLM2-360M-Instruct q4 (judge; a different family from the strong model but **the same family as the cheap one**). "Strong" is relative: absolute quality is far below hosted models.
 4. **Shadow prices.** Local models have no API price. `config/pricing.yaml` holds illustrative prices proportional to parameter count. Savings are therefore *relative to those prices*.
-5. **llama.cpp was considered and not used**; models run through `transformers` from safetensors weights.
+5. **llama.cpp was considered and not used** (running the downloaded binary was not permitted). `transformers` on CPU was too slow.
+6. **Latency numbers are not clean.** Recording shared the CPU and nearly exhausted RAM with other processes, so latencies show paging and contention. Compare token cost and quality, not absolute seconds.
 
 ## Design deviations
 
 | Spec | Built | Why |
 |---|---|---|
-| DocsQA over library documentation, 100–150 reviewed pairs | SQuAD v1.1 passages and questions (250) | Independent human-written questions and gold spans. The assistant could not supply human review, and writing both questions and answers itself would be circular |
-| W1 ~1000, W2 ~1000, W3 ~300 requests | See sizes in the README | One 4 GB GPU, one night. Sizes are constants in `bench/runner.py` |
+| DocsQA over library documentation, 100–150 reviewed pairs | SQuAD v1.1 questions (120) over 250 passages, top-3 retrieval | Independent human-written questions and gold spans. The assistant could not supply human review, and writing both questions and answers itself would be circular |
+| W1 ~1000, W2 ~1000, W3 ~300 requests | See sizes in the README | CPU only (10–20 s per strong call), one night. Sizes are constants in `bench/runner.py` |
 | Judge and RAGAS as headline quality | Deterministic metrics (token F1, field F1, ROUGE-L) are headline | A judge is not trusted until calibrated (section 8.4) |
 | Human labels (50–80 per rubric) | Grading sheet is generated; labels are **not** pre-filled. Calibration uses constructed labels, marked as such | Model-made "human" labels would be fabricated |
+| Full datasets | TicketTriage 75, Summarizer 20 (gate `min_examples` 15); gate validation on 60 DocsQA examples | Same time limit. These sizes detect only large regressions |
+| Prompt-version and optimizer ablations per app | DocsQA only; judge model compared on DocsQA test only; C6 excludes output control | Time limit |
 | `rollups_1m`, `rollups_1h` | One `rollups` table with a resolution column | Same data, one model |
 | `ingest-api` and `dashboard-api` | One FastAPI service | Same database, less to operate |
 | RQ/Celery workers | One asyncio worker process | Allowed by the spec; the database is the queue |

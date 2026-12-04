@@ -137,7 +137,7 @@ if __name__ == "__main__":
     ap.add_argument("--only", default="")
     ap.add_argument("--qa", type=int, default=120)
     ap.add_argument("--tickets", type=int, default=75)
-    ap.add_argument("--summaries", type=int, default=40)
+    ap.add_argument("--summaries", type=int, default=20)
     a = ap.parse_args()
     jobs = {"tickets": lambda: tickets(a.tickets, 1), "docsqa": lambda: docsqa(a.qa, 250, 1),
             "summaries": lambda: summaries(a.summaries, 1), "quora": lambda: quora(8000, 1)}

@@ -63,7 +63,7 @@ def blocks() -> dict[str, str]:
         if a := load(k):
             out[k] = "\n\n".join(f"**{app}**\n\n" + md(["Variant", "Quality", "Δ [95% CI]", "Cost saved", "p50"], [[n, f"{v['quality']:.3f}", f"{sg(v['dq'])} [{sg(v['dq_lo'])}, {sg(v['dq_hi'])}]", pc(v["cost_saving"]), f"{v['p50'] / 1000:.2f} s"] for n, v in t.items()]) for app, t in a.items())
     if m := load("models"):
-        out["models"] = "\n\n".join(f"**{app}**\n\n" + md(["Model", "Quality [95% CI]", "Cost / 1k", "p50", "p95", "n"], [[f"`{n}`", f"{t[app]['quality']:.3f} [{t[app]['lo']:.3f}, {t[app]['hi']:.3f}]", f"${t[app]['cost_per_1k']:.3f}", f"{t[app]['p50'] / 1000:.2f} s", f"{t[app]['p95'] / 1000:.2f} s", str(t[app]["n"])] for n, t in m.items()]) for app in next(iter(m.values())))
+        out["models"] = "\n\n".join(f"**{app}**\n\n" + md(["Model", "Quality [95% CI]", "Cost / 1k", "p50", "p95", "n"], [[f"`{n}`", f"{t[app]['quality']:.3f} [{t[app]['lo']:.3f}, {t[app]['hi']:.3f}]", f"${t[app]['cost_per_1k']:.3f}", f"{t[app]['p50'] / 1000:.2f} s", f"{t[app]['p95'] / 1000:.2f} s", str(t[app]["n"])] for n, t in m.items() if app in t]) for app in next(iter(m.values())))
     if f := load("faults"):
         out["faults"] = (md(["Fault", "App", "Detected", "Median time to detect", "Max", "First alert names the right cause", "Alerts on other apps"],
                             [[r["fault"], r["app"], f"{r['detected']}/{r['runs']}", "–" if r["median_ttd_min"] is None else f"{r['median_ttd_min']:.0f} min", "–" if r["max_ttd_min"] is None else f"{r['max_ttd_min']:.0f} min", f"{r['first_alert_correct']}/{r['runs']}", str(r["alerts_on_other_apps"])] for r in f["cases"]])

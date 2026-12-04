@@ -28,7 +28,12 @@ def provider(app_name: str, mode: str) -> Any:
     from llmlens.evals.record_replay import RecordReplayProvider
     from llmlens.gateway.providers import MultiProvider
 
-    return RecordReplayProvider(None if mode == "replay" else MultiProvider(), ROOT / "evals" / "cassettes" / f"{app_name}.jsonl", mode)  # type: ignore[arg-type]
+    inner: Any = None if mode == "replay" else MultiProvider()
+    if mode == "auto":  # reuse answers the benchmark already paid for
+        from llmlens.bench.runner import CASSETTE
+
+        inner = RecordReplayProvider(inner, CASSETTE, "auto")
+    return RecordReplayProvider(inner, ROOT / "evals" / "cassettes" / f"{app_name}.jsonl", mode)  # type: ignore[arg-type]
 
 
 def _run(app_name: str, mode: str, limit: int | None, version: str | None, judge: bool, ragas: bool, fault: str | None = None) -> Any:

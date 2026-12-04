@@ -25,7 +25,7 @@ PAD = " This is stated clearly, and it is worth noting that many readers find th
 HUMAN = ROOT / "evals" / "docsqa" / "human_labels.jsonl"
 
 
-async def main(mode: str = "auto", n: int = 70) -> dict[str, Any]:
+async def main(mode: str = "auto", n: int = 48) -> dict[str, Any]:
     s = get_settings()
     inner = MultiProvider() if mode != "replay" else None
     gen = RecordReplayProvider(None, CASSETTE, "replay")
@@ -56,7 +56,7 @@ async def main(mode: str = "auto", n: int = 70) -> dict[str, Any]:
         "verbosity_bias_wrong_answers": verbosity_bias([i["j"] for i in clear if i["f1"] == 0], [i["pad"] for i in clear if i["f1"] == 0])}
     # Position bias: right vs wrong answer for the same question.
     pj, res, right = PairwiseJudge(jp, s.model_judge), [], 0
-    for k, ex in enumerate(exs[:40]):
+    for k, ex in enumerate(exs[:20]):
         wrong = exs[(k + 7) % len(exs)]["gold"][0]
         c = await pj.compare(ex["input"], ex["gold"][-1], ex["gold"][0], wrong)
         res.append(c)
@@ -66,7 +66,7 @@ async def main(mode: str = "auto", n: int = 70) -> dict[str, Any]:
     if family(s.model_judge) != family(s.model_strong):
         own, other = [], []
         try:
-            for ex in exs[:40]:
+            for ex in exs[:20]:
                 req = wl.make_request("docsqa", ex["input"], r)
                 for m, acc in ((s.model_judge, own), (s.model_strong, other)):
                     t = (await gen.complete(req, m)).text

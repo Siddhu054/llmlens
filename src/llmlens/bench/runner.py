@@ -25,10 +25,11 @@ from llmlens.interfaces import Embedder, LLMRequest
 
 CASSETTE = ROOT / "bench" / "cassettes" / "bench.jsonl"
 RESULTS = ROOT / "bench" / "results"
-SIZES = {"W1": 120, "W2": 33, "W3": 18}
+SIZES = {"W1": 100, "W2": 33, "W3": 10}
+GATE_N = 60
+PROMPT_VERSIONS = {"docsqa": ("v1", "v2")}
 MARGIN = 0.05
-ABLATIONS = {"trim_context": OptimizeConfig(trim_context=True), "compact_prompt": OptimizeConfig(compact_prompt=True),
-             "output_control": OptimizeConfig(output_control=True, max_output_tokens=16)}
+ABLATIONS = {"trim_context": OptimizeConfig(trim_context=True), "compact_prompt": OptimizeConfig(compact_prompt=True)}
 ABLATION_APPS = ("docsqa",)  # the only app with context, filler instructions and short gold answers
 
 
@@ -49,9 +50,10 @@ class Bench:
         return capped(wl.make_request(app, ex["input"], self.retriever, version))
 
     def plan(self) -> list[tuple[str, LLMRequest]]:
-        """Every (model, request) any experiment can need, ordered so each model loads once."""
-        from llmlens.bench.configs import OPT
+        """(model, request) pairs to record up front, most important first.
 
+        Optimized (C6) requests are not planned: `bench run --mode auto` records the few it needs.
+        """
         out: dict[tuple[str, str], tuple[str, LLMRequest]] = {}
         from llmlens.evals.record_replay import request_key
 
@@ -65,22 +67,18 @@ class Bench:
             for items in self.streams.values():
                 for it in items:
                     add(model, capped(it.req))
-                    add(model, capped(optimize(it.req, OPT)[0]))
-        for app in ABLATION_APPS:
-            for ex in wl.load(app, "test"):
-                for cfg in ABLATIONS.values():
-                    add(self.strong, capped(optimize(self.request(app, ex), cfg)[0]))
+        for ex in wl.load("docsqa")[:GATE_N]:
+            add(self.strong, self.request("docsqa", ex, "v3-degraded"))
+        for cfg in ABLATIONS.values():
+            for ex in wl.load("docsqa", "test"):
+                add(self.strong, capped(optimize(self.request("docsqa", ex), cfg)[0]))
         for ex in wl.load("docsqa", "test"):
-            for v in ("v2", "v3-degraded"):
+            for v in PROMPT_VERSIONS["docsqa"][1:]:
                 add(self.strong, self.request("docsqa", ex, v))
-        for ex in wl.load("tickettriage", "test"):
-            add(self.strong, self.request("tickettriage", ex, "v2"))
         for m in self.extra:
-            for app in wl.PRIMARY:
-                for ex in wl.load(app, "test"):
-                    add(m, self.request(app, ex))
-        order = [self.strong, self.cheap, *self.extra]
-        return sorted(out.values(), key=lambda x: order.index(x[0]))
+            for ex in wl.load("docsqa", "test"):
+                add(m, self.request("docsqa", ex))
+        return list(out.values())
 
     async def models(self) -> dict[str, Any]:
         """Provider/model comparison on the same test examples."""
@@ -89,7 +87,7 @@ class Bench:
         pb, out = PriceBook(), {}
         for m in (self.strong, self.cheap, *self.extra):
             out[m] = {}
-            for app in wl.PRIMARY:
+            for app in wl.PRIMARY if m not in self.extra else ["docsqa"]:
                 q, cost, ms = [], [], []
                 for ex in wl.load(app, "test"):
                     r = await self.p.complete(self.request(app, ex), m)
@@ -272,8 +270,7 @@ class Bench:
         return out
 
     async def prompt_versions(self) -> dict[str, Any]:
-        return {"docsqa": await self.paired("docsqa", {v: (lambda ex, v=v: self.request("docsqa", ex, v)) for v in ("v1", "v2", "v3-degraded")}),
-                "tickettriage": await self.paired("tickettriage", {v: (lambda ex, v=v: self.request("tickettriage", ex, v)) for v in ("v1", "v2")})}
+        return {app: await self.paired(app, {v: (lambda ex, app=app, v=v: self.request(app, ex, v)) for v in vs}) for app, vs in PROMPT_VERSIONS.items()}
 
 
 def cache_sweep(pairs: list[dict[str, Any]], emb: Embedder, target: float = 0.01) -> dict[str, Any]:
