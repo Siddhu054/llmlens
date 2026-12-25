@@ -18,7 +18,7 @@ dependencies = [
 embeddings = ["sentence-transformers"]
 local = ["transformers", "onnxruntime", "datasets"]
 evals = ["mlflow", "ragas", "matplotlib"]
-dev = ["pytest", "pytest-asyncio", "ruff", "mypy", "pre-commit", "fakeredis[lua]", "pixeltable-pgserver", "types-PyYAML"]
+dev = ["pytest", "pytest-asyncio", "ruff", "mypy>=2.5,<2.6", "pre-commit", "fakeredis[lua]", "pixeltable-pgserver", "types-PyYAML"]
 
 [project.scripts]
 llmlens = "llmlens.cli:app"

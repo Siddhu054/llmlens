@@ -217,8 +217,9 @@ class Bench:
         ms = [r["ms"] for r in rows]
         miss = [r for r in rows if r["cache"] == "miss"]
         sem = [r for r in rows if r["cache"] == "semantic"]
+        p50 = float(np.percentile(ms, 50))
         out = {"n": n, "quality": q.mean, "lo": q.lo, "hi": q.hi, "cost_per_1k": 1000 * sum(r["cost"] for r in rows) / n,
-               "p50": float(np.percentile(ms, 50)), "p95": float(np.percentile(ms, 95)), "p99": float(np.percentile(ms, 99)),
+               "p50": p50, "p95": float(np.percentile(ms, 95)), "p99": float(np.percentile(ms, 99)),
                "ttft_p50": float(np.percentile([r["ttft"] for r in rows], 50)), "overhead_p50": float(np.percentile([r["overhead"] for r in rows], 50)),
                "hit_rate": 1 - len(miss) / n, "exact_hits": sum(r["cache"] == "exact" for r in rows) / n, "semantic_hits": len(sem) / n,
                "false_hits": sum(bool(r["false_hit"]) for r in sem), "false_hit_rate": sum(bool(r["false_hit"]) for r in sem) / len(sem) if sem else None,
@@ -227,7 +228,7 @@ class Bench:
         if base:
             d = bootstrap_diff([r["q"] for r in base], [r["q"] for r in rows])
             out |= {"dq": d.mean, "dq_lo": d.lo, "dq_hi": d.hi, "worse_share": float(np.mean([r["q"] < b["q"] - 1e-9 for r, b in zip(rows, base, strict=True)])),
-                    "cost_saving": 1 - sum(r["cost"] for r in rows) / sum(b["cost"] for b in base), "p50_change": out["p50"] / float(np.percentile([b["ms"] for b in base], 50)) - 1}
+                    "cost_saving": 1 - sum(r["cost"] for r in rows) / sum(b["cost"] for b in base), "p50_change": p50 / float(np.percentile([b["ms"] for b in base], 50)) - 1}
         return out
 
     async def main_table(self, router: LearnedRouter, theta: float, cascade: dict[str, Any]) -> dict[str, Any]:
