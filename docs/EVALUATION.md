@@ -242,7 +242,23 @@ Repeated paired bootstrap resamples of one run (real per-example scores, token F
 False alarms: 2 during pre-fault warm-up; 1 in 60 app-hours of stationary traffic (0.40 per app-day). virtual-time simulation with synthetic signals; detection granularity is one minute.
 <!-- /table -->
 
-## 11. Overhead
+## 11. RAGAS subset (local judge)
+`python tools/ragas_subset.py --n 6`. RAGAS needs an LLM that follows long structured-output prompts; with a 360M judge many replies cannot be parsed, and those count as *no score*, not zero. Treat this as a check that the RAGAS wiring works, not as a quality measurement.
+
+<!-- table:ragas -->
+Run 2026-12-25 18:30:24: judge `local/SmolLM2-360M-Instruct-q4` on answers from `local/Qwen2.5-0.5B-Instruct-q4`, first 6 of evals/docsqa/dataset.jsonl (10 min on CPU, 25 new judge calls). Token F1 on the same examples: 0.189.
+
+| Metric | Scored | Mean of scored | Why the rest have no score |
+|---|---|---|---|
+| faithfulness | 6 / 6 | 0.000 (all zero: suspect, see note) | – |
+| answer_relevancy | 6 / 6 | 0.265 | – |
+| context_precision | 2 / 6 | 0.000 | RagasOutputParserException ×4 |
+| context_recall | 6 / 6 | 0.597 | – |
+
+With this few examples the means say almost nothing; the useful number is how often the judge produced a usable score. A metric that is exactly 0 on every example, while token F1 shows some answers are right, most likely means the judge produced nothing RAGAS could check (for faithfulness: no statements), which RAGAS reports as 0 instead of an error.
+<!-- /table -->
+
+## 12. Overhead
 <!-- table:load -->
 | Tracing | Scenario | Requests/s | Overhead p50 | Overhead p95 |
 |---|---|---|---|---|

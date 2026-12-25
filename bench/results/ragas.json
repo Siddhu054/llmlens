@@ -1,0 +1,38 @@
+{
+ "created": "2026-12-25 18:30:24",
+ "judge": "local/SmolLM2-360M-Instruct-q4",
+ "generator": "local/Qwen2.5-0.5B-Instruct-q4",
+ "n_examples": 6,
+ "examples": "first 6 of evals/docsqa/dataset.jsonl",
+ "seconds": 656,
+ "live_calls": 25,
+ "metrics": {
+  "faithfulness": {
+   "scored": 6,
+   "of": 6,
+   "mean": 0.0,
+   "no_score_reasons": {}
+  },
+  "answer_relevancy": {
+   "scored": 6,
+   "of": 6,
+   "mean": 0.26549349564988184,
+   "no_score_reasons": {}
+  },
+  "context_precision": {
+   "scored": 2,
+   "of": 6,
+   "mean": 0.0,
+   "no_score_reasons": {
+    "RagasOutputParserException": 4
+   }
+  },
+  "context_recall": {
+   "scored": 6,
+   "of": 6,
+   "mean": 0.5972222222222222,
+   "no_score_reasons": {}
+  }
+ },
+ "token_f1_mean": 0.18888888888888888
+}

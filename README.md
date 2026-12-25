@@ -147,7 +147,7 @@ Reproduce: `make bench` (replays the committed recordings), `make eval-smoke`, `
 ## Limitations and residual risks
 
 - **Tested after the build:** `docker compose up` with mock models (all services, gateway → Redis Stack semantic cache → Postgres traces → dashboard through nginx), and the CI workflow on GitHub. **Never run:** hosted providers, the PR and nightly eval workflows. See [DECISIONS.md](docs/DECISIONS.md).
-- **No human labels yet.** Judge agreement is measured against constructed labels, so judge and RAGAS metrics do not gate.
+- **The judge is not trusted.** On 60 human-graded answers it agreed with the person at κ ≈ 0.25 (threshold 0.6) and could not be parsed on 26 of them, so judge and RAGAS metrics are reported but never gate. A larger judge model would need to be calibrated again.
 - The gate is built to avoid false failures; a real drop close to `max_regression` can pass on small samples.
 - Semantic-cache hits can be wrong. The measured false-hit rate is in the table; a stricter θ trades hits for safety.
 - TicketTriage tickets are synthetic templates shared across splits, so learned-router results on them are optimistic.

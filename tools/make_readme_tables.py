@@ -74,6 +74,21 @@ def blocks() -> dict[str, str]:
     if g := load("gate_validation"):
         out["gate"] = (md(["Change", "Expected", "Gate", "Largest drop"], [[r["case"], r["expected"], r["verdict"], r["worst"]] for r in g["real"]])
                        + "\n\nRepeated paired bootstrap resamples of one run (real per-example scores, token F1 only):\n\n" + md(["Case", "n per run", "Runs", "Gate failed"], [[r["case"], str(r["n"]), str(r["runs"]), pc(r["fail_rate"])] for r in g["resampled"]]))
+    if r := load("ragas"):
+        def mean(v: dict[str, Any]) -> str:
+            if v["mean"] is None:
+                return "–"
+            # Every scored example at exactly 0 is the signature of a judge that failed without raising.
+            return f"{v['mean']:.3f}" + (" (all zero: suspect, see note)" if v["mean"] == 0 and v["scored"] >= 3 else "")
+
+        rows = [[m, f"{v['scored']} / {v['of']}", mean(v),
+                 ", ".join(f"{k} ×{n}" for k, n in v["no_score_reasons"].items()) or "–"] for m, v in r["metrics"].items()]
+        out["ragas"] = (f"Run {r['created']}: judge `{r['judge']}` on answers from `{r['generator']}`, {r['examples']} "
+                        f"({r['seconds'] // 60} min on CPU, {r['live_calls']} new judge calls). Token F1 on the same examples: {r['token_f1_mean']:.3f}.\n\n"
+                        + md(["Metric", "Scored", "Mean of scored", "Why the rest have no score"], rows)
+                        + "\n\nWith this few examples the means say almost nothing; the useful number is how often the judge produced a usable score. "
+                        "A metric that is exactly 0 on every example, while token F1 shows some answers are right, most likely means the judge "
+                        "produced nothing RAGAS could check (for faithfulness: no statements), which RAGAS reports as 0 instead of an error.")
     p = ROOT / "evals/reports/calibration.json"
     if p.exists():
         c = json.loads(p.read_text(encoding="utf-8"))
